@@ -18,6 +18,7 @@ Mapping (verified against Quantumult X official sample.conf):
   Policy: Proxy/PROXY -> proxy, Direct/DIRECT -> direct, Reject/REJECT -> reject
   Duplicates are removed (first occurrence kept); GEOIP no-resolve is preserved.
   USER-AGENT takes its policy from the last field, so commas in the pattern are kept.
+  Dedup is case-insensitive, except user-agent rules (their patterns are case-sensitive).
   RULE-SET (Shadowrocket .list URL) -> expanded inline by fetching the
     QuantumultX variant of the same list, or dropped with a comment if fetch fails.
   [URL Rewrite] ^https?://... 302 -> [rewrite_local] same pattern, url 302
@@ -25,7 +26,7 @@ Mapping (verified against Quantumult X official sample.conf):
 
 Order is preserved. FINAL must stay last in filter section.
 """
-import re, sys, urllib.request
+import re, sys, time, urllib.request
 from pathlib import Path
 
 # .conf 默认值：改这里就能换，不用翻函数体
@@ -50,11 +51,11 @@ def convert_rule_line(line: str, force_policy: str = None):
     if line.startswith("["):
         return None  # section header handled by caller
     parts = [x.strip() for x in line.split(",")]
-    if len(parts) < 2:
-        return None
     typ = parts[0].upper()
     if typ == "FINAL":
-        return f"final, {qx_policy(parts[1])}"
+        return f"final, {qx_policy(parts[1])}" if len(parts) >= 2 else "final, direct"
+    if len(parts) < 2:
+        return None
     pol = force_policy if force_policy else (qx_policy(parts[2]) if len(parts) >= 3 else "proxy")
     if typ == "DOMAIN-SUFFIX" or typ == "HOST-SUFFIX":
         return f"host-suffix, {parts[1]}, {pol}" if len(parts) >= 3 else None
@@ -91,18 +92,22 @@ def convert_rule_line(line: str, force_policy: str = None):
 def fetch_qx_ruleset(sr_url: str, force_policy: str = "proxy"):
     """Map Shadowrocket RULE-SET url to QuantumultX variant and fetch it."""
     qx_url = sr_url.replace("/Shadowrocket/", "/QuantumultX/")
-    try:
-        with urllib.request.urlopen(qx_url, timeout=20) as r:
-            text = r.read().decode("utf-8", errors="ignore")
-        out = []
-        for raw in text.splitlines():
-            c = convert_rule_line(raw, force_policy=force_policy)
-            if c is None or isinstance(c, tuple):
-                continue
-            out.append(c)
-        return qx_url, out
-    except Exception as e:
-        return qx_url, [f"# [RULE-SET fetch failed: {qx_url} ({e})]"]
+    last_err = None
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(qx_url, timeout=20) as r:
+                text = r.read().decode("utf-8", errors="ignore")
+            out = []
+            for raw in text.splitlines():
+                c = convert_rule_line(raw, force_policy=force_policy)
+                if c is None or isinstance(c, tuple):
+                    continue
+                out.append(c)
+            return qx_url, out
+        except Exception as e:
+            last_err = e
+            time.sleep(2)
+    return qx_url, [f"# [RULE-SET fetch failed: {qx_url} ({last_err})]"]
 
 def parse_sr(path: Path):
     rules, rewrite, mitm_host = [], [], ""
@@ -147,14 +152,16 @@ def convert_file(src: Path, out_list: Path, out_conf: Path, src_url: str, build_
             skipped += 1
         converted.append(c)
     # Deduplicate exact rule lines, keep first occurrence (first match wins).
-    # Comments and blank lines are kept as-is.
+    # Comments and blank lines are kept as-is. Domains/IPs match
+    # case-insensitively; user-agent patterns do not.
     seen, deduped, n_dup = set(), [], 0
     for line in converted:
         if line and not line.startswith("#"):
-            if line in seen:
+            key = line if line.startswith("user-agent,") else line.lower()
+            if key in seen:
                 n_dup += 1
                 continue
-            seen.add(line)
+            seen.add(key)
         deduped.append(line)
     converted = deduped
     # FINAL must be last: move any final line to end (there is only one)
