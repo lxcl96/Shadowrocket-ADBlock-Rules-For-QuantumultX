@@ -9,8 +9,10 @@
 在 Quantumult X 的 `[filter_remote]` 里加一条，选其中一个就行：
 
 ```
-https://raw.githubusercontent.com/lxcl96/Shadowrocket-ADBlock-Rules-For-QuantumultX/main/rules/qx_top500_banlist_ad.list, tag=黑名单+去广告, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/lxcl96/Shadowrocket-ADBlock-Rules-For-QuantumultX/main/rules/qx_top500_banlist_ad.list, tag=黑名单+去广告, update-interval=86400, opt-parser=false, enabled=true
 ```
+
+注意：这些 `.list` 文件里每条规则自带策略（`proxy / direct / reject`），订阅时**不要加 `force-policy`**，它会覆盖文件里的策略。比如黑名单的兜底是 `final, direct`，加了 `force-policy=proxy` 就会全部走代理，黑名单就失效了；去广告的 `reject` 也会被改成走代理，广告就拦不住了。
 
 常用规则对照（`rules/` 目录下都有 `.list` 和完整 `.conf` 两种）：
 
@@ -48,6 +50,15 @@ https://raw.githubusercontent.com/lxcl96/Shadowrocket-ADBlock-Rules-For-Quantumu
 python3 sync.py
 # 生成 rules/qx_*.list 和 rules/qx_*.conf
 ```
+
+## 限制与注意
+
+- **GitHub 单文件上限 100MB**：最大的文件是 `qx_lazy_group.conf`，约 5.1MB；`rules/` 现在共 28 个文件、58.5MB，远没到上限。
+- **仓库体积**：GitHub 建议仓库小于 1GB。现在 58.5MB 没问题，但每天同步提交会让 git 历史持续变大，长期要留意，必要时清理历史。
+- **Actions 定时任务**：公开仓库免费分钟不限。但 GitHub 有个规则：仓库 60 天没有任何活动，定时任务会被自动停用。本仓库上游几乎每天更新、几乎每天都有提交，正常不会触发；万一停了，手动跑一次或 push 一下就能恢复。
+- **圈 X 端**：官方没有公布单条远程规则的数量上限。实测 `qx_top500_banlist_ad.list` 有 88,007 条、3.3MB，已验证可用，订阅几万条规则的大列表是常见做法。但首次加载解析要几秒，规则越多越慢、越占内存，建议只订阅需要的一两条，别 14 条全订。
+- **上游依赖**：上游改名、删文件、改语法，会导致对应文件同步失败（单个文件失败不中断其余文件，会打印 FAIL）。圈 X 不支持 `PROCESS-NAME`、`URL-REGEX` 这类规则，上游这次没有，所以转换跳过都是 0 条。
+- **规则条数**：每条以当天上游为准，各文件头部的 `# Rules:` 就是实际条数，不用记固定数字。
 
 ## 致谢 / 来源
 
