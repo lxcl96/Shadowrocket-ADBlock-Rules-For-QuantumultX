@@ -39,7 +39,9 @@ https://raw.githubusercontent.com/lxcl96/Shadowrocket-ADBlock-Rules-For-Quantumu
 
 - `DOMAIN-SUFFIX → host-suffix`，`DOMAIN → host`，`DOMAIN-KEYWORD → host-keyword`
 - `IP-CIDR` 里带 `:` 的转成 `ip6-cidr`，其余还是 `ip-cidr`
-- `GEOIP → geoip`，`FINAL → final`
+- `GEOIP → geoip`，`FINAL → final`，`GEOIP` 的 `no-resolve` 保留
+- `USER-AGENT` 的策略取最后一项，值里含逗号也不会被切碎
+- 重复规则去重，保留第一次出现的
 - 策略统一小写：`proxy / direct / reject`
 - 上游唯一的 `RULE-SET`（AppleNews）会抓 QuantumultX 版列表展开写进去，不留 Shadowrocket 引用
 - `[URL Rewrite]` 转成 `[rewrite_local]`，`[MITM]` 的 hostname 保留
@@ -58,6 +60,9 @@ python3 sync.py
 - **Actions 定时任务**：公开仓库免费分钟不限。但 GitHub 有个规则：仓库 60 天没有任何活动，定时任务会被自动停用。本仓库上游几乎每天更新、几乎每天都有提交，正常不会触发；万一停了，手动跑一次或 push 一下就能恢复。
 - **圈 X 端**：官方没有公布单条远程规则的数量上限。实测 `qx_top500_banlist_ad.list` 有 88,007 条、3.3MB，已验证可用，订阅几万条规则的大列表是常见做法。但首次加载解析要几秒，规则越多越慢、越占内存，建议只订阅需要的一两条，别 14 条全订。
 - **上游依赖**：上游改名、删文件、改语法，会导致对应文件同步失败（单个文件失败不中断其余文件，会打印 FAIL）。圈 X 不支持 `PROCESS-NAME`、`URL-REGEX` 这类规则，上游这次没有，所以转换跳过都是 0 条。
+- **同步失败会标红**：单个文件下载失败、转出 0 条、或规则数比上次减少一半以上时，保留旧文件不提交，Actions 那次运行标红；成功的其余文件仍会正常提交。
+- **信任假设**：规则内容完全来自上游，本仓库只做格式转换，不做内容审查；`[URL Rewrite]`、`[MITM]` 原样搬运，安全性取决于上游仓库未被投毒。
+- **`.conf` 的默认值**：DNS 默认是阿里 DoH 与腾讯 DoH，改 `convert.py` 顶部的 `DNS_SERVERS` 就能换。
 - **规则条数**：每条以当天上游为准，各文件头部的 `# Rules:` 就是实际条数，不用记固定数字。
 
 ## 致谢 / 来源

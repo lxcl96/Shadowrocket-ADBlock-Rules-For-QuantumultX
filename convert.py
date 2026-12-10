@@ -16,6 +16,8 @@ Mapping (verified against Quantumult X official sample.conf):
   USER-AGENT     -> user-agent
   FINAL          -> final
   Policy: Proxy/PROXY -> proxy, Direct/DIRECT -> direct, Reject/REJECT -> reject
+  Duplicates are removed (first occurrence kept); GEOIP no-resolve is preserved.
+  USER-AGENT takes its policy from the last field, so commas in the pattern are kept.
   RULE-SET (Shadowrocket .list URL) -> expanded inline by fetching the
     QuantumultX variant of the same list, or dropped with a comment if fetch fails.
   [URL Rewrite] ^https?://... 302 -> [rewrite_local] same pattern, url 302
@@ -25,6 +27,14 @@ Order is preserved. FINAL must stay last in filter section.
 """
 import re, sys, urllib.request
 from pathlib import Path
+
+# .conf 默认值：改这里就能换，不用翻函数体
+DNS_SERVERS = [
+    "https://dns.alidns.com/dns-query",
+    "https://doh.pub/dns-query",
+]
+RESOURCE_PARSER_URL = "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/resource-parser.js"
+SERVER_CHECK_URL = "http://www.gstatic.com/generate_204"
 
 POLICY = {"proxy": "proxy", "direct": "direct", "reject": "reject",
           "PROXY": "proxy", "DIRECT": "direct", "REJECT": "reject",
@@ -63,9 +73,16 @@ def convert_rule_line(line: str, force_policy: str = None):
         return f"{qx_typ}, {cidr}, {pol}{extra}" if len(parts) >= 3 else None
     if typ == "GEOIP":
         # GEOIP,CN,DIRECT  /  GEOIP,CN,DIRECT,no-resolve
-        return f"geoip, {parts[1].lower()}, {pol}" if len(parts) >= 3 else None
+        extra = ""
+        if len(parts) >= 4 and parts[3].lower() == "no-resolve":
+            extra = ", no-resolve"
+        return f"geoip, {parts[1].lower()}, {pol}{extra}" if len(parts) >= 3 else None
     if typ == "USER-AGENT":
-        return f"user-agent, {parts[1]}, {pol}" if len(parts) >= 3 else None
+        # User-Agent 里可能含逗号：策略取最后一项，中间全部拼回 pattern
+        if len(parts) < 3:
+            return None
+        p = force_policy if force_policy else qx_policy(parts[-1])
+        return f"user-agent, {','.join(parts[1:-1]).strip()}, {p}"
     if typ == "RULE-SET":
         return ("RULE-SET", parts[1], qx_policy(parts[2]) if len(parts) >= 3 else "proxy")
     # Unknown / unsupported (e.g. PROCESS-NAME, URL-REGEX): drop with note
@@ -88,7 +105,7 @@ def fetch_qx_ruleset(sr_url: str, force_policy: str = "proxy"):
         return qx_url, [f"# [RULE-SET fetch failed: {qx_url} ({e})]"]
 
 def parse_sr(path: Path):
-    general, rules, rewrite, mitm_host = [], [], [], ""
+    rules, rewrite, mitm_host = [], [], ""
     section = None
     for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
         s = raw.strip()
@@ -102,9 +119,7 @@ def parse_sr(path: Path):
             section = "mitm"; continue
         if s.startswith("[") and s.endswith("]"):
             section = "other"; continue
-        if section == "general":
-            general.append(raw)
-        elif section == "rule":
+        if section == "rule":
             rules.append(raw)
         elif section == "rewrite":
             if s and not s.startswith("#"):
@@ -112,10 +127,10 @@ def parse_sr(path: Path):
         elif section == "mitm":
             if s.startswith("hostname"):
                 mitm_host = s.split("=", 1)[1].strip()
-    return general, rules, rewrite, mitm_host
+    return rules, rewrite, mitm_host
 
 def convert_file(src: Path, out_list: Path, out_conf: Path, src_url: str, build_time: str):
-    general, rules, rewrite, mitm_host = parse_sr(src)
+    rules, rewrite, mitm_host = parse_sr(src)
     converted = []
     skipped = 0
     for raw in rules:
@@ -131,38 +146,48 @@ def convert_file(src: Path, out_list: Path, out_conf: Path, src_url: str, build_
         if c.startswith("# [skipped"):
             skipped += 1
         converted.append(c)
+    # Deduplicate exact rule lines, keep first occurrence (first match wins).
+    # Comments and blank lines are kept as-is.
+    seen, deduped, n_dup = set(), [], 0
+    for line in converted:
+        if line and not line.startswith("#"):
+            if line in seen:
+                n_dup += 1
+                continue
+            seen.add(line)
+        deduped.append(line)
+    converted = deduped
     # FINAL must be last: move any final line to end (there is only one)
     finals = [l for l in converted if l.startswith("final,")]
     body = [l for l in converted if not l.startswith("final,")]
     body.extend(finals)
+    n_rules = len([l for l in body if l and not l.startswith('#')])
 
     header = [
         f"# Quantumult X rules converted from Shadowrocket",
         f"# Source: {src_url}",
         f"# Upstream build: {build_time}",
         f"# Converted: {src.name} -> {out_list.name}",
-        f"# Rules: {len([l for l in body if l and not l.startswith('#')])} (skipped unsupported: {skipped})",
+        f"# Rules: {n_rules} (skipped unsupported: {skipped}, duplicates removed: {n_dup})",
         "#",
         "# Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]",
         "#",
     ]
     out_list.write_text("\n".join(header + body) + "\n", encoding="utf-8")
 
-    # Full .conf
+    # Full .conf (proxy/direct/reject are Quantumult X built-in policies,
+    # so no [policy] section is needed)
     conf = []
     conf.append(f"# Quantumult X config converted from {src.name}")
     conf.append(f"# Source: {src_url}")
     conf.append("")
     conf.append("[general]")
-    conf.append("server_check_url=http://www.gstatic.com/generate_204")
-    conf.append("resource_parser_url=https://raw.githubusercontent.com/crossutility/Quantumult-X/master/resource-parser.js")
+    conf.append(f"server_check_url={SERVER_CHECK_URL}")
+    conf.append(f"resource_parser_url={RESOURCE_PARSER_URL}")
     conf.append("")
     conf.append("[dns]")
-    conf.append("server=https://dns.alidns.com/dns-query")
-    conf.append("server=https://doh.pub/dns-query")
-    conf.append("")
-    conf.append("[policy]")
-    conf.append("static=Proxy, proxy, direct")
+    for srv in DNS_SERVERS:
+        conf.append(f"server={srv}")
     conf.append("")
     conf.append("[filter_local]")
     conf.extend(body)
@@ -179,14 +204,18 @@ def convert_file(src: Path, out_list: Path, out_conf: Path, src_url: str, build_
     conf.append("")
     conf.append("[mitm]")
     if mitm_host:
-        conf.append(f"hostname = {mitm_host}")
+        # Drop %APPEND% markers: Shadowrocket-only, Quantumult X does not understand them
+        hosts = [h.strip() for h in mitm_host.split(",")]
+        hosts = [h for h in hosts if h and h.upper() != "%APPEND%"]
+        if hosts:
+            conf.append(f"hostname = {','.join(hosts)}")
     conf.append("")
     out_conf.write_text("\n".join(conf) + "\n", encoding="utf-8")
-    return len(body), skipped
+    return n_rules, skipped, n_dup
 
 if __name__ == "__main__":
     src = Path(sys.argv[1]); out_list = Path(sys.argv[2]); out_conf = Path(sys.argv[3])
     src_url = sys.argv[4] if len(sys.argv) > 4 else ""
     build_time = sys.argv[5] if len(sys.argv) > 5 else ""
-    n, sk = convert_file(src, out_list, out_conf, src_url, build_time)
-    print(f"{src.name}: {n} rules, skipped {sk} -> {out_list.name}, {out_conf.name}")
+    n, sk, dd = convert_file(src, out_list, out_conf, src_url, build_time)
+    print(f"{src.name}: {n} rules, skipped {sk}, duplicates removed {dd} -> {out_list.name}, {out_conf.name}")
