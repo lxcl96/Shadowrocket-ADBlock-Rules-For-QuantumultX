@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_top500_whitelist.conf
 # Upstream build: UTC 2026-12-09 23:03:17
 # Converted: sr_top500_whitelist.conf -> qx_top500_whitelist.list
-# Rules: 781 (skipped unsupported: 0)
+# Rules: 778 (skipped unsupported: 0, duplicates removed: 3)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -706,7 +706,6 @@ host-suffix, mystrikingly.com, direct
 host-suffix, namecheap.com, direct
 host-suffix, nasa.gov, direct
 host-suffix, nationalgeographic.com, direct
-host-suffix, nature.com, direct
 host-suffix, naver.com, direct
 host-suffix, nba.com, direct
 host-suffix, netlify.app, direct
@@ -748,7 +747,6 @@ host-suffix, qq.com, direct
 host-suffix, rambler.ru, direct
 host-suffix, rbc.ru, direct
 host-suffix, repubblica.it, direct
-host-suffix, researchgate.net, direct
 host-suffix, ria.ru, direct
 host-suffix, rt.com, direct
 host-suffix, rtve.es, direct
@@ -766,7 +764,6 @@ host-suffix, skype.com, direct
 host-suffix, so-net.ne.jp, direct
 host-suffix, softonic.com, direct
 host-suffix, sports.yahoo.com, direct
-host-suffix, springer.com, direct
 host-suffix, sputniknews.com, direct
 host-suffix, standard.co.uk, direct
 host-suffix, statista.com, direct

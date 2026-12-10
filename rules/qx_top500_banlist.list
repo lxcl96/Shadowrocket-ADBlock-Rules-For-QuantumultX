@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_top500_banlist.conf
 # Upstream build: UTC 2026-12-09 23:03:17
 # Converted: sr_top500_banlist.conf -> qx_top500_banlist.list
-# Rules: 30270 (skipped unsupported: 0)
+# Rules: 30231 (skipped unsupported: 0, duplicates removed: 39)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -508,7 +508,6 @@ host-suffix, liveleak.com, proxy
 host-suffix, www.rimecenter.org, proxy
 host-suffix, pkmp4.com, proxy
 host-suffix, 18p2p.com, proxy
-host-suffix, raw.githubusercontent.com, proxy
 host-suffix, jike0001.net, proxy
 host-suffix, mine.bz, proxy
 host-suffix, alpexmax.com, proxy
@@ -827,7 +826,6 @@ host-suffix, www.lovelight777.com, proxy
 host-suffix, lolisz.com, proxy
 host-suffix, sowers.org.hk, proxy
 host-suffix, yiguiren.com, proxy
-host-suffix, amazon.com, proxy
 host-suffix, liliav.com, proxy
 host-suffix, www.socialmediawall.me, proxy
 host-suffix, channel24.co.za, proxy
@@ -5066,7 +5064,6 @@ host-suffix, easyonnet.com, proxy
 host-suffix, imap.vivaldi.net, proxy
 host-suffix, btbtt11.com, proxy
 host-suffix, letstalk-mobile.com, proxy
-host-suffix, amazon.jp, proxy
 host-suffix, www.dhammagiri.net, proxy
 host-suffix, www.agemys.vip, proxy
 host-suffix, www.visitfinland.com, proxy
@@ -5366,7 +5363,6 @@ host-suffix, console.infiniport.xyz, proxy
 host-suffix, fullservicegame.com, proxy
 host-suffix, nominex.io, proxy
 host-suffix, newpol.org, proxy
-host-suffix, amazon.es, proxy
 host-suffix, sb.sb, proxy
 host-suffix, twitonmsn.com, proxy
 host-suffix, auntology.fandom.com, proxy
@@ -6153,7 +6149,6 @@ host-suffix, aazeohsvmbcl.937265.xyz, proxy
 host-suffix, bbs.ecstart.com, proxy
 host-suffix, zhon002.com, proxy
 host-suffix, haitum.com, proxy
-host-suffix, amazon.co.uk, proxy
 host-suffix, waltermartin.com, proxy
 host-suffix, doh.xfinity.com, proxy
 host-suffix, www.xw256.com, proxy
@@ -7331,7 +7326,6 @@ host-suffix, bgportable.com, proxy
 host-suffix, timetoast.com, proxy
 host-suffix, www.hse24.de, proxy
 host-suffix, j32aa.com, proxy
-host-suffix, amazon.com.tr, proxy
 host-suffix, xxnxx.icu, proxy
 host-suffix, www.youngmm.com, proxy
 host-suffix, mywabashvalley.com, proxy
@@ -7427,7 +7421,6 @@ host-suffix, 69re.org, proxy
 host-suffix, babushky.net, proxy
 host-suffix, game.ero-labs.cool, proxy
 host-suffix, www.2020shoufeivpn.com, proxy
-host-suffix, disneyplus.com, proxy
 host-suffix, hklit.lib.cuhk.edu.hk, proxy
 host-suffix, favstar.fm, proxy
 host-suffix, redmaplenews.com, proxy
@@ -7682,7 +7675,6 @@ host-suffix, seaart.ai, proxy
 host-suffix, www.lt619.com, proxy
 host-suffix, milffox.mobi, proxy
 host-suffix, searx.hu, proxy
-host-suffix, forefront.ai, proxy
 host-suffix, laowangfip372.vip, proxy
 host-suffix, xxmap1.one, proxy
 host-suffix, hitprn.com, proxy
@@ -8371,7 +8363,6 @@ host-suffix, blogspot.hu, proxy
 host-suffix, minesa.com, proxy
 host-suffix, busayari.com, proxy
 host-suffix, androidadult.com, proxy
-host-suffix, linkedin.com, proxy
 host-suffix, passeporttibetain.org, proxy
 host-suffix, hotdocs.ca, proxy
 host-suffix, potato.im, proxy
@@ -11036,7 +11027,6 @@ host-suffix, www.chinasmile.net, proxy
 host-suffix, arzon.jp, proxy
 host-suffix, reportingproject.net, proxy
 host-suffix, idpdecathlon.oxylane.com, proxy
-host-suffix, telegram.org, proxy
 host-suffix, d250oh0inbp07d.cloudfront.net, proxy
 host-suffix, line-scdn.net, proxy
 host-suffix, www.klcc.org, proxy
@@ -13890,7 +13880,6 @@ host-suffix, www.playboytubes.com, proxy
 host-suffix, www.toutou128.com, proxy
 host-suffix, turbovpn.com, proxy
 host-suffix, iqq3.club, proxy
-host-suffix, amazon.co.jp, proxy
 host-suffix, shopping.indiatimes.com, proxy
 host-suffix, torguard.net, proxy
 host-suffix, www.worldcrunch.com, proxy
@@ -14434,7 +14423,6 @@ host-suffix, www.365-588.com, proxy
 host-suffix, akiba-web.com, proxy
 host-suffix, finishhim.com, proxy
 host-suffix, so.mrslove.com, proxy
-host-suffix, amazon.it, proxy
 host-suffix, dx1djqjpnvurw.cloudfront.net, proxy
 host-suffix, deepfakeporn.net, proxy
 host-suffix, missax.com, proxy
@@ -14469,7 +14457,6 @@ host-suffix, bongacams7.com, proxy
 host-suffix, g.twimg.com, proxy
 host-suffix, www.formosalifeservices.com, proxy
 host-suffix, pc.olife.org, proxy
-host-suffix, amazonvideo.com, proxy
 host-suffix, unblocked.pw, proxy
 host-suffix, tweetwally.com, proxy
 host-suffix, www.7g.tv, proxy
@@ -14521,7 +14508,6 @@ host-suffix, 518.com.tw, proxy
 host-suffix, heavy.com, proxy
 host-suffix, cdhkonline.com, proxy
 host-suffix, lanota-67543202.firebaseio.com, proxy
-host-suffix, copilot.microsoft.com, proxy
 host-suffix, theadultstories.com, proxy
 host-suffix, nbcmontana.com, proxy
 host-suffix, search.fredix.xyz, proxy
@@ -14610,7 +14596,6 @@ host-suffix, www.vivid.com, proxy
 host-suffix, newthuhole.com, proxy
 host-suffix, direction-x.com, proxy
 host-suffix, appshopper.com, proxy
-host-suffix, createspace.com, proxy
 host-suffix, nicekino.com, proxy
 host-suffix, youngpussy.me, proxy
 host-suffix, taa-usa.org, proxy
@@ -16905,7 +16890,6 @@ host-suffix, fupx.phi.b0ne.com, proxy
 host-suffix, moot.es, proxy
 host-suffix, www.aiuu2.org, proxy
 host-suffix, rai-playroom.net, proxy
-host-suffix, telesco.pe, proxy
 host-suffix, www.whatismyip.com, proxy
 host-suffix, radiofrance.fr, proxy
 host-suffix, myhdjav.com, proxy
@@ -17122,7 +17106,6 @@ host-suffix, blogfiles.pstatic.net, proxy
 host-suffix, vixen.com, proxy
 host-suffix, by6.app, proxy
 host-suffix, contactmagazine.net, proxy
-host-suffix, amazon.com.au, proxy
 host-suffix, radio-en-ligne.fr, proxy
 host-suffix, www.consolewars.de, proxy
 host-suffix, wsbuzz.com, proxy
@@ -18882,7 +18865,6 @@ host-suffix, hqg888.com, proxy
 host-suffix, 1passforallsites.com, proxy
 host-suffix, qui.suis.je, proxy
 host-suffix, doh.seby.io, proxy
-host-suffix, telegram.me, proxy
 host-suffix, one55.app, proxy
 host-suffix, chinamz.org, proxy
 host-suffix, www.topvpnreviews.com, proxy
@@ -19522,7 +19504,6 @@ host-suffix, news.livedoor.com, proxy
 host-suffix, solscan.io, proxy
 host-suffix, hentaicafe.xxx, proxy
 host-suffix, hd-torrents.me, proxy
-host-suffix, primevideo.com, proxy
 host-suffix, lookins.me, proxy
 host-suffix, gf.app, proxy
 host-suffix, ribunews.com, proxy
@@ -19709,7 +19690,6 @@ host-suffix, rb81.com, proxy
 host-suffix, starling-ie.tiktokv.eu, proxy
 host-suffix, www.nikkei.co.jp, proxy
 host-suffix, ezbox.idv.tw, proxy
-host-suffix, vox.com, proxy
 host-suffix, crocotube.com, proxy
 host-suffix, www.winwin28.net, proxy
 host-suffix, pytecdesign.com, proxy
@@ -19816,7 +19796,6 @@ host-suffix, jvid.com, proxy
 host-suffix, m.me, proxy
 host-suffix, d2gxp14gfgh0mu.cloudfront.net, proxy
 host-suffix, gemtextil.net, proxy
-host-suffix, telegra.ph, proxy
 host-suffix, thotslife.com, proxy
 host-suffix, javdesu.com, proxy
 host-suffix, krposts.com, proxy
@@ -21127,7 +21106,6 @@ host-suffix, web.phicloud.shop, proxy
 host-suffix, nhentai.io, proxy
 host-suffix, omni7.jp, proxy
 host-suffix, deeper.com, proxy
-host-suffix, tdesktop.com, proxy
 host-suffix, 07cps.com, proxy
 host-suffix, baberotica.com, proxy
 host-suffix, maddog.myradio.hk, proxy
@@ -21551,7 +21529,6 @@ host-suffix, twibble.de, proxy
 host-suffix, www.bluecad.com, proxy
 host-suffix, g.alexyang.me, proxy
 host-suffix, getgom.com, proxy
-host-suffix, amazon.ae, proxy
 host-suffix, newrail.skywang.xyz, proxy
 host-suffix, muragon.com, proxy
 host-suffix, gaynetwork.co.uk, proxy
@@ -24029,7 +24006,6 @@ host-suffix, freiheithk.de, proxy
 host-suffix, 33.myftp.biz, proxy
 host-suffix, hells.pl, proxy
 host-suffix, bearbrothercrazytalk.com, proxy
-host-suffix, devv.ai, proxy
 host-suffix, youngpornvideos.com, proxy
 host-suffix, amnistia.pt, proxy
 host-suffix, krzbb.de, proxy
@@ -24398,7 +24374,6 @@ host-suffix, xxx-fuck-tube.com, proxy
 host-suffix, 12.servebeer.com, proxy
 host-suffix, seedboxes.cc, proxy
 host-suffix, dcj0f5wks23rq.cloudfront.net, proxy
-host-suffix, amazon.nl, proxy
 host-suffix, bowandbox.com, proxy
 host-suffix, 64museum.org, proxy
 host-suffix, bestvpnz.com, proxy
@@ -25235,7 +25210,6 @@ host-suffix, axiao.tw, proxy
 host-suffix, form.jotform.com, proxy
 host-suffix, mstdn.moe, proxy
 host-suffix, chinatogod.com, proxy
-host-suffix, t.me, proxy
 host-suffix, sharpdaily.hk, proxy
 host-suffix, mediamatters.org, proxy
 host-suffix, zerotolerancefilms.com, proxy
@@ -26419,7 +26393,6 @@ host-suffix, fnyok.cc, proxy
 host-suffix, piss.jp, proxy
 host-suffix, tipasvpn.com, proxy
 host-suffix, almasdarnews.com, proxy
-host-suffix, yahoo.com, proxy
 host-suffix, 2047.one, proxy
 host-suffix, infinitywallet.io, proxy
 host-suffix, vireporter.net, proxy
@@ -27730,7 +27703,6 @@ host-suffix, 4hu.com, proxy
 host-suffix, meetav.com, proxy
 host-suffix, slideserve.com, proxy
 host-suffix, alwaysvpn.com, proxy
-host-suffix, amazon.com.mx, proxy
 host-suffix, hookedgamers.com, proxy
 host-suffix, static.org, proxy
 host-suffix, f889898.com, proxy
@@ -30290,10 +30262,8 @@ host-suffix, xuan.com.my, proxy
 host-suffix, www.zoella.com, proxy
 # GFWList 不能无损转换为 SR 规则，所以这里是对 GFWList 的补充
 host-suffix, i-scmp.com, proxy
-host-suffix, search.xxx, proxy
 ip-cidr, 50.7.31.230/32, proxy
 host-keyword, blogspot, proxy
-host-keyword, google, proxy
 host-suffix, akamaihd.net, proxy
 host-suffix, azurewebsites.net, proxy
 # /twimg\.edgesuite\.net\/\/?appledaily
@@ -30314,23 +30284,14 @@ host-keyword, phobos, proxy
 # q%3DTriangle
 # 修复 Telegram #105
 ip-cidr, 67.198.55.0/24, proxy
-ip-cidr, 91.108.4.0/22, proxy
-ip-cidr, 91.108.8.0/22, proxy
-ip-cidr, 91.108.12.0/22, proxy
-ip-cidr, 91.108.16.0/22, proxy
-ip-cidr, 91.108.56.0/22, proxy
 ip-cidr, 109.239.140.0/24, proxy
-ip-cidr, 149.154.160.0/20, proxy
 ip-cidr, 149.154.164.0/22, proxy
 ip-cidr, 149.154.168.0/22, proxy
 ip-cidr, 149.154.172.0/22, proxy
 # 修复 google voice #112
 ip-cidr, 74.125.23.127/32, proxy
 # hacker news web site
-host-suffix, news.ycombinator.com, proxy
 #TrustWallet
-host-suffix, trustwallet.com, proxy
-host-suffix, walletconnect.org, proxy
 
 
 # RULE-SET expanded from https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/AppleNews/AppleNews.list (policy proxy)
