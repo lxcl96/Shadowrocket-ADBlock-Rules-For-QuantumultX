@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from convert import convert_file, convert_rule_line
+from convert import convert_file, convert_rule_line, convert_ruleset_lines
 from sync import count_rules, is_bad_drop
 
 
@@ -43,6 +43,19 @@ class TestMapping(unittest.TestCase):
     def test_unsupported_becomes_comment(self):
         out = convert_rule_line("PROCESS-NAME,com.example.app,REJECT")
         self.assertTrue(out.startswith("# [skipped"))
+
+    def test_ruleset_lines_skip_count(self):
+        lines = [
+            "host-suffix, example.com, proxy",
+            "URL-REGEX,^https?://example.com/.+,REJECT",
+            "IP-ASN,56040,DIRECT",
+            "# a comment",
+            "",
+        ]
+        out, n_skipped = convert_ruleset_lines(lines, "proxy")
+        self.assertEqual(n_skipped, 2)
+        self.assertIn("host-suffix, example.com, proxy", out)
+        self.assertIn("# [skipped, QX unsupported] URL-REGEX,^https?://example.com/.+,REJECT", out)
 
 
 class TestConvertFile(unittest.TestCase):
