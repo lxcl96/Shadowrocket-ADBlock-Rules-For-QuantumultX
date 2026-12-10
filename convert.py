@@ -89,6 +89,19 @@ def convert_rule_line(line: str, force_policy: str = None):
     # Unknown / unsupported (e.g. PROCESS-NAME, URL-REGEX): drop with note
     return f"# [skipped, QX unsupported] {line}"
 
+def convert_ruleset_lines(lines, force_policy: str = "proxy"):
+    """Convert the lines of a fetched RULE-SET list. Returns (out, n_skipped)."""
+    out, n_skipped = [], 0
+    for raw in lines:
+        c = convert_rule_line(raw, force_policy=force_policy)
+        if c is None or isinstance(c, tuple):
+            continue
+        if c.startswith("# [skipped"):
+            n_skipped += 1
+        out.append(c)
+    return out, n_skipped
+
+
 def fetch_qx_ruleset(sr_url: str, force_policy: str = "proxy"):
     """Map Shadowrocket RULE-SET url to QuantumultX variant and fetch it."""
     qx_url = sr_url.replace("/Shadowrocket/", "/QuantumultX/")
@@ -97,17 +110,12 @@ def fetch_qx_ruleset(sr_url: str, force_policy: str = "proxy"):
         try:
             with urllib.request.urlopen(qx_url, timeout=20) as r:
                 text = r.read().decode("utf-8", errors="ignore")
-            out = []
-            for raw in text.splitlines():
-                c = convert_rule_line(raw, force_policy=force_policy)
-                if c is None or isinstance(c, tuple):
-                    continue
-                out.append(c)
-            return qx_url, out
+            out, n_skipped = convert_ruleset_lines(text.splitlines(), force_policy)
+            return qx_url, out, n_skipped
         except Exception as e:
             last_err = e
             time.sleep(2)
-    return qx_url, [f"# [RULE-SET fetch failed: {qx_url} ({last_err})]"]
+    return qx_url, [f"# [RULE-SET fetch failed: {qx_url} ({last_err})]"], 0
 
 def parse_sr(path: Path):
     rules, rewrite, mitm_host = [], [], ""
@@ -144,7 +152,8 @@ def convert_file(src: Path, out_list: Path, out_conf: Path, src_url: str, build_
             continue
         if isinstance(c, tuple):
             _, url, pol = c
-            qx_url, expanded = fetch_qx_ruleset(url, pol)
+            qx_url, expanded, n_sk = fetch_qx_ruleset(url, pol)
+            skipped += n_sk
             converted.append(f"# RULE-SET expanded from {qx_url} (policy {pol})")
             converted.extend(expanded)
             continue
