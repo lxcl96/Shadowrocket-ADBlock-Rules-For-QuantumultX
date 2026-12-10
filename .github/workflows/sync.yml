@@ -2,21 +2,31 @@ name: Sync Shadowrocket rules to Quantumult X
 
 on:
   schedule:
+    # Upstream rebuilds daily 08:00 Beijing (00:00 UTC), sync at 08:30 Beijing
     - cron: '30 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Never run two syncs at once: a second run waits instead of racing the push
+concurrency:
+  group: sync-qx-rules
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Convert upstream to Quantumult X
+        id: sync
+        # sync.py exits non-zero if any file failed; keep going so the good
+        # files still get committed, then fail the job below so it goes red
+        continue-on-error: true
         run: python3 sync.py
       - name: Commit if changed
         run: |
@@ -25,3 +35,8 @@ jobs:
           git add rules/
           git diff --cached --quiet || git commit -m "chore: sync upstream $(date -u +%Y-%m-%d) [skip ci]"
           git push
+      - name: Fail if sync had errors
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "sync.py reported failures; see the Convert step log."
+          exit 1
