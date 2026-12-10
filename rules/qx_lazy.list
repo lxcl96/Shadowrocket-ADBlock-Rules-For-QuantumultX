@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy.conf
 # Upstream build: 
 # Converted: lazy.conf -> qx_lazy.list
-# Rules: 143673 (skipped unsupported: 0, duplicates removed: 4509)
+# Rules: 143673 (skipped unsupported: 28, duplicates removed: 4509)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
