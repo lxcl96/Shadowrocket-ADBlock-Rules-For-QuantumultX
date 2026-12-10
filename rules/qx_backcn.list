@@ -1,0 +1,20 @@
+# Quantumult X rules converted from Shadowrocket
+# Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_backcn.conf
+# Upstream build: UTC 2026-12-09 23:03:17
+# Converted: sr_backcn.conf -> qx_backcn.list
+# Rules: 3 (skipped unsupported: 0)
+#
+# Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
+#
+#
+# 国内外划分，对中国网站代理，外国网站直连。提供给海外华侨使用。
+#
+# 不包含广告过滤
+#
+
+host-suffix, cn, proxy
+
+geoip, cn, proxy
+
+
+final, direct
