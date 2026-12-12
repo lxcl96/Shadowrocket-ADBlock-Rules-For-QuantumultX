@@ -1,6 +1,6 @@
 # Quantumult X rules converted from Shadowrocket
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_cnip.conf
-# Upstream build: UTC 2026-12-10 23:03:07
+# Upstream build: UTC 2026-12-11 23:03:04
 # Converted: sr_cnip.conf -> qx_cnip.list
 # Rules: 392 (skipped unsupported: 0, duplicates removed: 0)
 #
@@ -12,7 +12,7 @@
 # 不包含广告过滤
 #
 
-host-suffix, ampproject.org, proxy # google amp issue#237
+host-suffix, ampproject.org, proxy
 
 # 手工定义的 Proxy 列表
 # TED
