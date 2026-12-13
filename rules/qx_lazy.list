@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy.conf
 # Upstream build: 
 # Converted: lazy.conf -> qx_lazy.list
-# Rules: 143563 (skipped unsupported: 28, duplicates removed: 4508)
+# Rules: 143528 (skipped unsupported: 28, duplicates removed: 4508)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -57,16 +57,16 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-12
-# UPSTREAM: 2026-12-12
+# UPDATED: 2026-12-13
+# UPSTREAM: 2026-12-13
 # HOST: 58
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 208
+# HOST-SUFFIX: 209
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP6-CIDR: 1
 # URL-REGEX: 1
-# TOTAL: 274
+# TOTAL: 275
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 host, ai.google.dev, proxy
@@ -312,6 +312,7 @@ host-suffix, pplx.ai, proxy
 host-suffix, proactivebackend-pa.googleapis.com, proxy
 host-suffix, qoder.com, proxy
 host-suffix, qwen.ai, proxy
+host-suffix, qwen.com, proxy
 host-suffix, qwenlm.ai, proxy
 host-suffix, robinfrontend-pa.googleapis.com, proxy
 host-suffix, searchgpt.com, proxy
@@ -35326,17 +35327,17 @@ user-agent, mytv*, proxy
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 中国
-# UPDATED: 2026-12-12
-# UPSTREAM: 2026-12-12
+# UPDATED: 2026-12-13
+# UPSTREAM: 2026-12-13
 # HOST: 312
 # HOST-KEYWORD: 5
-# HOST-SUFFIX: 108688
+# HOST-SUFFIX: 108652
 # HOST-WILDCARD: 1
 # IP-CIDR: 11
 # IP6-CIDR: 4
 # URL-REGEX: 3
 # USER-AGENT: 31
-# TOTAL: 109055
+# TOTAL: 109019
 # SOURCES: acl4ssr, dlc, fork, handmade, loyalsoldier, quixoticheart
 
 host, 2mdn-cn.net, direct
@@ -36510,7 +36511,6 @@ host-suffix, 0cname.com, direct
 host-suffix, 0cokid18352.xin, direct
 host-suffix, 0cqpj504251.xin, direct
 host-suffix, 0d.work, direct
-host-suffix, 0d263788316151cb.com, direct
 host-suffix, 0daily.com, direct
 host-suffix, 0ddvic16247.xin, direct
 host-suffix, 0de41y26132.xin, direct
@@ -39358,7 +39358,6 @@ host-suffix, 36qp.com, direct
 host-suffix, 36rv3j3.shop, direct
 host-suffix, 36ve.net, direct
 host-suffix, 36yc.com, direct
-host-suffix, 37.cc, direct
 host-suffix, 37.com, direct
 host-suffix, 37021.com, direct
 host-suffix, 370fd.com, direct
@@ -39447,7 +39446,6 @@ host-suffix, 38blog.com, direct
 host-suffix, 38ejed.com, direct
 host-suffix, 38film.com, direct
 host-suffix, 38hack.com, direct
-host-suffix, 38hot.net, direct
 host-suffix, 38hp.com, direct
 host-suffix, 38hzt.com, direct
 host-suffix, 38mhw.com, direct
@@ -39675,7 +39673,6 @@ host-suffix, 3uww.cc, direct
 host-suffix, 3uww.com, direct
 host-suffix, 3v.do, direct
 host-suffix, 3vjia.com, direct
-host-suffix, 3wcoffee.com, direct
 host-suffix, 3wen.com, direct
 host-suffix, 3wfocus.com, direct
 host-suffix, 3wft.com, direct
@@ -41565,7 +41562,6 @@ host-suffix, 5i366.com, direct
 host-suffix, 5i591.com, direct
 host-suffix, 5i5aj.com, direct
 host-suffix, 5i5j.com, direct
-host-suffix, 5i5t.com, direct
 host-suffix, 5i65.com, direct
 host-suffix, 5i9u.com, direct
 host-suffix, 5iag.com, direct
@@ -41675,7 +41671,6 @@ host-suffix, 5u5u5u5u.com, direct
 host-suffix, 5ul.com, direct
 host-suffix, 5umao.com, direct
 host-suffix, 5upm.com, direct
-host-suffix, 5usport.com, direct
 host-suffix, 5uu8.com, direct
 host-suffix, 5uyk.com, direct
 host-suffix, 5v13.com, direct
@@ -43605,7 +43600,6 @@ host-suffix, 93njf0.com, direct
 host-suffix, 93sdk.com, direct
 host-suffix, 93sem.com, direct
 host-suffix, 93soso.com, direct
-host-suffix, 93trf.com, direct
 host-suffix, 93tyy.com, direct
 host-suffix, 93wgames.com, direct
 host-suffix, 93yo.com, direct
@@ -47509,7 +47503,6 @@ host-suffix, atanyu.com, direct
 host-suffix, ataokeji.com, direct
 host-suffix, atatech.org, direct
 host-suffix, atats.shop, direct
-host-suffix, atb.so, direct
 host-suffix, atbug.com, direct
 host-suffix, atc-sh.com, direct
 host-suffix, atcc360.com, direct
@@ -48701,7 +48694,6 @@ host-suffix, banzouzhizuo.com, direct
 host-suffix, bao-fang.com, direct
 host-suffix, bao-hulu.com, direct
 host-suffix, bao12333.com, direct
-host-suffix, bao369.com, direct
 host-suffix, baoanbi.com, direct
 host-suffix, baoanchina.com, direct
 host-suffix, baoangold.com, direct
@@ -52219,7 +52211,6 @@ host-suffix, byqpx.com, direct
 host-suffix, byqsc.net, direct
 host-suffix, byr-navi.com, direct
 host-suffix, byr.cc, direct
-host-suffix, byr.wiki, direct
 host-suffix, byrhkj.com, direct
 host-suffix, bys120.com, direct
 host-suffix, bysb.net, direct
@@ -52504,7 +52495,6 @@ host-suffix, c631dlc0br.com, direct
 host-suffix, c6c.com, direct
 host-suffix, c6n708.ren, direct
 host-suffix, c7032.com, direct
-host-suffix, c705e5bdb71ae01d.com, direct
 host-suffix, c7197.com, direct
 host-suffix, c7200.com, direct
 host-suffix, c7233.com, direct
@@ -60996,7 +60986,6 @@ host-suffix, d.cg, direct
 host-suffix, d.design, direct
 host-suffix, d00.net, direct
 host-suffix, d03jd.com, direct
-host-suffix, d0be5a65855b67f1.com, direct
 host-suffix, d163.net, direct
 host-suffix, d17.cc, direct
 host-suffix, d1cm.com, direct
@@ -61300,7 +61289,6 @@ host-suffix, dakejie.com, direct
 host-suffix, dakele.com, direct
 host-suffix, dalanyouxi.com, direct
 host-suffix, dalao.net, direct
-host-suffix, dalaosz.com, direct
 host-suffix, daleigroup.com, direct
 host-suffix, dali-group.com, direct
 host-suffix, dalian-chuanpiao.com, direct
@@ -63537,7 +63525,6 @@ host-suffix, dnsfox.net, direct
 host-suffix, dnsgtm.com, direct
 host-suffix, dnsgulf.net, direct
 host-suffix, dnsh6666.com, direct
-host-suffix, dnshe.com, direct
 host-suffix, dnsidentity.com, direct
 host-suffix, dnsinside.net, direct
 host-suffix, dnsip.com, direct
@@ -65017,7 +65004,6 @@ host-suffix, e-byte.com, direct
 host-suffix, e-cbest.com, direct
 host-suffix, e-celap.com, direct
 host-suffix, e-chinalife.com, direct
-host-suffix, e-cig-market.com, direct
 host-suffix, e-ciie.com, direct
 host-suffix, e-cloudstore.com, direct
 host-suffix, e-cookies.net, direct
@@ -65116,7 +65102,6 @@ host-suffix, e7lang.com, direct
 host-suffix, e7wan.com, direct
 host-suffix, e7wei.com, direct
 host-suffix, e7z.net, direct
-host-suffix, e81fd4b49ca5e6a4.com, direct
 host-suffix, e836g.com, direct
 host-suffix, e88u.com, direct
 host-suffix, e890.com, direct
@@ -67563,7 +67548,6 @@ host-suffix, fasensor.com, direct
 host-suffix, fashaoyou.net, direct
 host-suffix, fashilawfirm.com, direct
 host-suffix, fashionan.com, direct
-host-suffix, fashionszshow.com, direct
 host-suffix, fashiontrenddigest.com, direct
 host-suffix, fashuounion.com, direct
 host-suffix, fasionchan.com, direct
@@ -70017,7 +70001,6 @@ host-suffix, g59p.com, direct
 host-suffix, g5h.com, direct
 host-suffix, g5h4.com, direct
 host-suffix, g5kj.com, direct
-host-suffix, g768r.com, direct
 host-suffix, g7c3wqc.cc, direct
 host-suffix, g80mx.com, direct
 host-suffix, g8hh.com, direct
@@ -71133,7 +71116,6 @@ host-suffix, gegame.site, direct
 host-suffix, gegeailu.org, direct
 host-suffix, gegedao.com, direct
 host-suffix, gegejia.com, direct
-host-suffix, gegeselect.hk, direct
 host-suffix, gegeyingshi.com, direct
 host-suffix, gehope.com, direct
 host-suffix, gehua.com, direct
@@ -74608,7 +74590,6 @@ host-suffix, gxlzzh.net, direct
 host-suffix, gxma123.com, direct
 host-suffix, gxmacc.com, direct
 host-suffix, gxmailu.com, direct
-host-suffix, gxmanyy.com, direct
 host-suffix, gxmaocai.com, direct
 host-suffix, gxmbh.com, direct
 host-suffix, gxmbs.com, direct
@@ -79770,7 +79751,6 @@ host-suffix, homedo.com, direct
 host-suffix, homeinframes.com, direct
 host-suffix, homeinmists.com, direct
 host-suffix, homeinns.com, direct
-host-suffix, homeintour.com, direct
 host-suffix, homekeji.com, direct
 host-suffix, homeking365.com, direct
 host-suffix, homekingcdn.com, direct
@@ -80182,7 +80162,6 @@ host-suffix, hourui-arch.net, direct
 host-suffix, house086.com, direct
 host-suffix, house178.com, direct
 host-suffix, house365.com, direct
-host-suffix, house5.net, direct
 host-suffix, house510.com, direct
 host-suffix, house86.com, direct
 host-suffix, houseimg.com, direct
@@ -91613,7 +91592,6 @@ host-suffix, koncoo.com, direct
 host-suffix, konekomoe.com, direct
 host-suffix, konfan.net, direct
 host-suffix, kongai.org, direct
-host-suffix, kongapi.com, direct
 host-suffix, kongbai.fun, direct
 host-suffix, kongdao.com, direct
 host-suffix, kongfz.com, direct
@@ -92199,7 +92177,6 @@ host-suffix, kungfuenglish.com, direct
 host-suffix, kungfumars.com, direct
 host-suffix, kunguankeji.com, direct
 host-suffix, kunguanyx.net, direct
-host-suffix, kunjuke.com, direct
 host-suffix, kunkkawu.com, direct
 host-suffix, kunkundev.com, direct
 host-suffix, kunkunyu.com, direct
@@ -97182,7 +97159,6 @@ host-suffix, manzhan.com, direct
 host-suffix, manzu365.com, direct
 host-suffix, manzuo.com, direct
 host-suffix, manzuocaipu.com, direct
-host-suffix, manzx.com, direct
 host-suffix, mao-shen.com, direct
 host-suffix, mao.fan, direct
 host-suffix, mao35.com, direct
@@ -100698,7 +100674,6 @@ host-suffix, nail-auto.com, direct
 host-suffix, nails7.com, direct
 host-suffix, naimal.com, direct
 host-suffix, naimei.com, direct
-host-suffix, nainiu23.site, direct
 host-suffix, nainiu28.online, direct
 host-suffix, nainiu30.cloud, direct
 host-suffix, nainiu30.website, direct
@@ -105279,7 +105254,6 @@ host-suffix, pharmproc.com, direct
 host-suffix, pharmzs.com, direct
 host-suffix, pharnexcloud.com, direct
 host-suffix, pharscin.com, direct
-host-suffix, phaser-china.com, direct
 host-suffix, phb01.com, direct
 host-suffix, phb123.com, direct
 host-suffix, phedu.net, direct
@@ -105388,7 +105362,6 @@ host-suffix, piao.com, direct
 host-suffix, piao.tips, direct
 host-suffix, piao88.com, direct
 host-suffix, piao95.com, direct
-host-suffix, piaobing.com, direct
 host-suffix, piaobuy.com, direct
 host-suffix, piaochong.com, direct
 host-suffix, piaocom.com, direct
@@ -120194,7 +120167,6 @@ host-suffix, tcdnvodbak.com, direct
 host-suffix, tcdnvodnew.com, direct
 host-suffix, tcdnvp.com, direct
 host-suffix, tcecps.org, direct
-host-suffix, tced-transsion.com, direct
 host-suffix, tcedshare.com, direct
 host-suffix, tceratronix.com, direct
 host-suffix, tcfhty.com, direct
@@ -122916,7 +122888,6 @@ host-suffix, trthealth.com, direct
 host-suffix, trtpazyz.com, direct
 host-suffix, trucker365.com, direct
 host-suffix, trucklc.com, direct
-host-suffix, trueart.com, direct
 host-suffix, truebuty.com, direct
 host-suffix, truechine.com, direct
 host-suffix, truedian.com, direct
@@ -123932,7 +123903,6 @@ host-suffix, u58.com, direct
 host-suffix, u581.com, direct
 host-suffix, u5nm5uvh1w.com, direct
 host-suffix, u5wan.com, direct
-host-suffix, u69cn.com, direct
 host-suffix, u6ex.com, direct
 host-suffix, u72.net, direct
 host-suffix, u77.games, direct
@@ -124799,7 +124769,6 @@ host-suffix, uukkuu.com, direct
 host-suffix, uuliaoning.com, direct
 host-suffix, uulucky.com, direct
 host-suffix, uulux.com, direct
-host-suffix, uumachine.com, direct
 host-suffix, uume.com, direct
 host-suffix, uumeitu.com, direct
 host-suffix, uumnu.com, direct
@@ -130260,7 +130229,6 @@ host-suffix, xa-online.com, direct
 host-suffix, xa-psj.com, direct
 host-suffix, xa.com, direct
 host-suffix, xa189.net, direct
-host-suffix, xa4.com, direct
 host-suffix, xa8yuan.com, direct
 host-suffix, xa9t.com, direct
 host-suffix, xaaycz.com, direct
@@ -135356,7 +135324,6 @@ host-suffix, yezizx.com, direct
 host-suffix, yf-ec.com, direct
 host-suffix, yf-zs.com, direct
 host-suffix, yf0008168.com, direct
-host-suffix, yf520.com, direct
 host-suffix, yf77.com, direct
 host-suffix, yfa399.com, direct
 host-suffix, yfanad.com, direct
@@ -137208,7 +137175,6 @@ host-suffix, youkud.com, direct
 host-suffix, youkuhonor.com, direct
 host-suffix, youkuimg.icu, direct
 host-suffix, youkupic.com, direct
-host-suffix, youkuyouku.pro, direct
 host-suffix, youlai.tech, direct
 host-suffix, youlanw.com, direct
 host-suffix, youle55.com, direct
@@ -139270,6 +139236,7 @@ host-suffix, z668.net, direct
 host-suffix, z6e.com, direct
 host-suffix, z7xz.com, direct
 host-suffix, z888.net, direct
+host-suffix, z8api.com, direct
 host-suffix, z8q.cc, direct
 host-suffix, z9cdn.com, direct
 host-suffix, za-cosmetics.com, direct
@@ -141433,7 +141400,6 @@ host-suffix, zhuishu.la, direct
 host-suffix, zhuishukan.com, direct
 host-suffix, zhuishushenqi.com, direct
 host-suffix, zhuishuwang.com, direct
-host-suffix, zhuishuyun.com, direct
 host-suffix, zhuitiankeji.com, direct
 host-suffix, zhuiwan.org, direct
 host-suffix, zhuiyi.ai, direct
@@ -143022,7 +142988,6 @@ host-suffix, zsbeike.com, direct
 host-suffix, zsboai.com, direct
 host-suffix, zsbqgz.com, direct
 host-suffix, zsbsoft.com, direct
-host-suffix, zsbyw.com, direct
 host-suffix, zsc-group.com, direct
 host-suffix, zscbd.com, direct
 host-suffix, zscch.com, direct
