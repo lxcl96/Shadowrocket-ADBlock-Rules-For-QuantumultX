@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy_group.conf
 # Upstream build: 
 # Converted: lazy_group.conf -> qx_lazy_group.list
-# Rules: 147423 (skipped unsupported: 28, duplicates removed: 575)
+# Rules: 147428 (skipped unsupported: 28, duplicates removed: 575)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -57,16 +57,16 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-13
-# UPSTREAM: 2026-12-13
+# UPDATED: 2026-12-15
+# UPSTREAM: 2026-12-15
 # HOST: 58
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 209
+# HOST-SUFFIX: 210
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP6-CIDR: 1
 # URL-REGEX: 1
-# TOTAL: 275
+# TOTAL: 276
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 host, ai.google.dev, ai
@@ -224,6 +224,7 @@ host-suffix, envatousercontent.com, ai
 host-suffix, events.statsigapi.net, ai
 host-suffix, flow.google, ai
 host-suffix, flow.google.com, ai
+host-suffix, g.ai, ai
 host-suffix, gateway.ai.cloudflare.com, ai
 host-suffix, geller-pa.googleapis.com, ai
 host-suffix, gemini.google, ai
@@ -350,15 +351,15 @@ ip6-cidr, 2607:6bc0::/32, ai
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: YouTube 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8a/4f/e2/8a4fe2b3-3b8d-ff90-7a34-fadbf2f39c3d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-11-21
+# UPDATED: 2026-12-15
+# UPSTREAM: 2026-12-15
 # HOST: 1
-# HOST-SUFFIX: 179
+# HOST-SUFFIX: 180
 # HOST-WILDCARD: 3
 # IP-CIDR: 2
 # IP6-CIDR: 1
 # USER-AGENT: 7
-# TOTAL: 193
+# TOTAL: 194
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
 host, yt3.googleusercontent.com, youtube
@@ -372,6 +373,7 @@ host-suffix, wide-youtube.l.google.com, youtube
 host-suffix, withyoutube.com, youtube
 host-suffix, youtu.be, youtube
 host-suffix, youtube, youtube
+host-suffix, youtube-3rd-party.com, youtube
 host-suffix, youtube-nocookie.com, youtube
 host-suffix, youtube-ui.l.google.com, youtube
 host-suffix, youtube.ae, youtube
@@ -5722,16 +5724,16 @@ user-agent, OneDriveiOSApp*, 微软服务
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Google 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/80/2c/58802c5d-b492-89d5-62f9-1cd04ea84077/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-01
-# UPSTREAM: 2026-10-27
+# UPDATED: 2026-12-15
+# UPSTREAM: 2026-12-15
 # HOST: 1
 # HOST-KEYWORD: 3
-# HOST-SUFFIX: 879
+# HOST-SUFFIX: 882
 # IP-CIDR: 4
 # IP6-CIDR: 1
 # URL-REGEX: 2
 # USER-AGENT: 3
-# TOTAL: 893
+# TOTAL: 896
 # SOURCES: acl4ssr, dlc, fork
 
 host, google-ohttp-relay-safebrowsing.fastly-edge.com, 谷歌服务
@@ -5933,6 +5935,7 @@ host-suffix, docs.new, 谷歌服务
 host-suffix, doubleclick-cn.net, 谷歌服务
 host-suffix, doubleclick.cn, 谷歌服务
 host-suffix, doubleclick.com, 谷歌服务
+host-suffix, doubleclick.ne.jp, 谷歌服务
 host-suffix, doubleclick.net, 谷歌服务
 host-suffix, episodic.com, 谷歌服务
 host-suffix, fastlane.ci, 谷歌服务
@@ -5952,6 +5955,7 @@ host-suffix, foofle.com, 谷歌服务
 host-suffix, froogle.com, 谷歌服务
 host-suffix, fuchsia.dev, 谷歌服务
 host-suffix, g-tun.com, 谷歌服务
+host-suffix, g.ai, 谷歌服务
 host-suffix, g.cn, 谷歌服务
 host-suffix, g.co, 谷歌服务
 host-suffix, g.dev, 谷歌服务
@@ -6447,6 +6451,7 @@ host-suffix, xn--qcka1pmc, 谷歌服务
 host-suffix, xplr.co, 谷歌服务
 host-suffix, youtu.be, 谷歌服务
 host-suffix, youtube, 谷歌服务
+host-suffix, youtube-3rd-party.com, 谷歌服务
 host-suffix, youtube-nocookie.com, 谷歌服务
 host-suffix, youtube.ae, 谷歌服务
 host-suffix, youtube.al, 谷歌服务
