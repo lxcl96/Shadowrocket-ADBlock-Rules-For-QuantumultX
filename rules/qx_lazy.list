@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy.conf
 # Upstream build: 
 # Converted: lazy.conf -> qx_lazy.list
-# Rules: 143073 (skipped unsupported: 28, duplicates removed: 4513)
+# Rules: 143074 (skipped unsupported: 28, duplicates removed: 4516)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -8229,10 +8229,10 @@ user-agent, NeteaseMusic*, direct
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 百度
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/75/e7/ad/75e7ad09-3335-11a5-3587-56bca5792d64/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-10-27
-# HOST-SUFFIX: 287
-# TOTAL: 287
+# UPDATED: 2026-12-24
+# UPSTREAM: 2026-12-24
+# HOST-SUFFIX: 291
+# TOTAL: 291
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
 host-suffix, 17swan.com, direct
@@ -8240,6 +8240,7 @@ host-suffix, 37swan.com, direct
 host-suffix, 91.com, direct
 host-suffix, 911dns.cn, direct
 host-suffix, 911dns.com.cn, direct
+host-suffix, 91q.com, direct
 host-suffix, aicdn.work, direct
 host-suffix, aipage.com, direct
 host-suffix, aiqicha.cn, direct
@@ -8451,11 +8452,14 @@ host-suffix, sanguows.com, direct
 host-suffix, searchcraft.cn, direct
 host-suffix, sg.work, direct
 host-suffix, shifen.com, direct
+host-suffix, showstart.com, direct
 host-suffix, siteapp-static.com, direct
 host-suffix, smartapps.cn, direct
 host-suffix, submusic.cn, direct
 host-suffix, swan366.com, direct
 host-suffix, taihe.com, direct
+host-suffix, taihemusic.cn, direct
+host-suffix, th-music.com, direct
 host-suffix, tieba.com, direct
 host-suffix, tiebaimg.com, direct
 host-suffix, tradaquan.com, direct
@@ -43137,7 +43141,6 @@ host-suffix, 91nzh.com, direct
 host-suffix, 91petct.com, direct
 host-suffix, 91post.com, direct
 host-suffix, 91pusi.com, direct
-host-suffix, 91q.com, direct
 host-suffix, 91quce.com, direct
 host-suffix, 91qycl.com, direct
 host-suffix, 91rjz.com, direct
@@ -114036,7 +114039,6 @@ host-suffix, showroomshanghai.com, direct
 host-suffix, showse.com, direct
 host-suffix, showself.com, direct
 host-suffix, showshell.com, direct
-host-suffix, showstart.com, direct
 host-suffix, showtao.com, direct
 host-suffix, showxiu.com, direct
 host-suffix, showxue.com, direct
@@ -120578,7 +120580,6 @@ host-suffix, tgstech.com, direct
 host-suffix, tgtest.site, direct
 host-suffix, tgtianshanga.com, direct
 host-suffix, tgzhz.com, direct
-host-suffix, th-music.com, direct
 host-suffix, th-sjy.com, direct
 host-suffix, th-tencentclb.cloud, direct
 host-suffix, th-tencentclb.com, direct
