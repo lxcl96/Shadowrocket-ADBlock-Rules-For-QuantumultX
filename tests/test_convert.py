@@ -19,7 +19,8 @@ import sync
 from convert import (convert_file, convert_rewrite_line, convert_rule_line,
                      convert_ruleset_lines, fetch_qx_ruleset)
 from sync import (FILES, count_rules, discover_files, is_bad_drop,
-                  is_bad_growth, is_bad_unsupported_rate, validate_outputs)
+                  is_bad_growth, is_bad_unsupported_rate,
+                  upstream_content_problem, validate_outputs)
 
 
 class TestMapping(unittest.TestCase):
@@ -228,6 +229,22 @@ class TestSyncHelpers(unittest.TestCase):
         self.assertFalse(is_bad_unsupported_rate(900, 100, 0))   # exactly 10%
         self.assertTrue(is_bad_unsupported_rate(800, 150, 60))   # 21%
         self.assertFalse(is_bad_unsupported_rate(0, 0, 0))
+
+    def test_upstream_content_problem(self):
+        # Real incident 2026-12-28: upstream nightly build committed a
+        # Fastly 503 error page as lazy_group.conf.
+        error_page = ('\n<?xml version="1.0" encoding="utf-8"?>\n'
+                      '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN">\n'
+                      '<html><head><title>503 Backend.max_conn reached</title>'
+                      '</head><body><h1>Error 503</h1></body></html>\n')
+        self.assertIsNotNone(upstream_content_problem(error_page))
+        self.assertIsNotNone(upstream_content_problem("<html>oops</html>"))
+        self.assertIsNotNone(upstream_content_problem("# just a comment\n"))
+        self.assertIsNotNone(upstream_content_problem(""))
+        self.assertIsNone(upstream_content_problem(
+            "[General]\nbypass-system = true\n[Rule]\nFINAL,DIRECT\n"))
+        self.assertIsNone(upstream_content_problem(
+            "# header\n[Rule]\nDOMAIN-SUFFIX,example.com,PROXY\n"))
 
     def test_validate_outputs(self):
         with tempfile.TemporaryDirectory() as d:

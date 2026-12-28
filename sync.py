@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """Download upstream SR configs and convert them all to Quantumult X.
 
-Failure policy (fail loud, never silently stale):
+Failure policy (fail loud, never silently stale), with one exception:
+- If upstream publishes content that is not a Shadowrocket config at all
+  (e.g. an HTML 503 error page committed by its nightly build, as
+  happened to lazy_group.conf on 2026-12-28), that file is skipped with
+  a warning and its previous output is kept; the run does NOT go red
+  for an upstream publishing glitch we cannot fix from here. The
+  warning is printed and emitted as a GitHub Actions ::warning::
+  annotation so it stays visible. If there is no previous output to
+  keep, it is still a failure. Every other problem below fails loud.
 - A file that fails to download, fails to convert (including a RULE-SET
   fetch failure inside the conversion), converts to 0 rules, fails the
   post-conversion output validation, or changes rule count abnormally
@@ -106,6 +114,23 @@ def validate_outputs(list_path, conf_path, n_rules: int):
     return None
 
 
+def upstream_content_problem(text: str):
+    """Problem string if the download is not a Shadowrocket config.
+
+    Upstream's nightly build can commit an HTML error page (e.g. a
+    Fastly 503) in place of a .conf file; that converts to 0 rules and
+    must be recognised as an upstream publishing glitch, not a
+    converter failure. A real config always has a [Rule] section.
+    Returns None for plausible config content.
+    """
+    stripped = text.lstrip()
+    if stripped.startswith(("<?xml", "<!DOCTYPE", "<html", "<HTML")):
+        return "upstream published an HTML/XML error page instead of a config"
+    if "[Rule]" not in text:
+        return "upstream content has no [Rule] section (not a Shadowrocket config)"
+    return None
+
+
 def qx_name_for(name: str) -> str:
     stem = name[:-5]  # strip .conf
     return stem.replace("sr_", "qx_").replace("lazy", "qx_lazy")
@@ -179,6 +204,7 @@ def main(argv=None):
     if discovered:
         print(f"discovered {len(files)} upstream files")
     failed = []
+    warned = []
     expected = set()
     for name in files:
         qx_name = qx_name_for(name)
@@ -189,6 +215,18 @@ def main(argv=None):
         except Exception as e:
             print(f"FAIL {name}: download failed: {e}", file=sys.stderr)
             failed.append(name)
+            continue
+        problem = upstream_content_problem(text)
+        if problem:
+            # Upstream publishing glitch: keep the previous output and
+            # warn instead of failing the whole run (see module docstring).
+            if (out / f"{qx_name}.list").exists():
+                print(f"WARN {name}: {problem}; kept previous output", file=sys.stderr)
+                print(f"::warning::{name}: {problem}; kept previous output")
+                warned.append(name)
+            else:
+                print(f"FAIL {name}: {problem}; no previous output to keep", file=sys.stderr)
+                failed.append(name)
             continue
         src = tmp / name; src.write_text(text, encoding="utf-8")
         m = re.search(r"build time:\s*(.+)", text)
@@ -231,6 +269,9 @@ def main(argv=None):
             if p.stem not in expected:
                 print(f"REMOVE stale output: {p.name} (upstream source gone)")
                 p.unlink()
+    if warned:
+        print(f"WARNED {len(warned)}/{len(files)} (upstream glitch, previous output kept): "
+              f"{', '.join(warned)}", file=sys.stderr)
     if failed:
         print(f"FAILED {len(failed)}/{len(files)}: {', '.join(failed)}", file=sys.stderr)
         sys.exit(1)
