@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy_group.conf
 # Upstream build: 
 # Converted: lazy_group.conf -> qx_lazy_group.list
-# Rules: 146954 (skipped unsupported: 28, duplicates removed: 578)
+# Rules: 146978 (skipped unsupported: 30, duplicates removed: 578)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -57,16 +57,16 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-25
-# UPSTREAM: 2026-12-25
-# HOST: 67
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
+# HOST: 68
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 216
+# HOST-SUFFIX: 217
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP6-CIDR: 1
 # URL-REGEX: 1
-# TOTAL: 291
+# TOTAL: 293
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 host, aicode.clients.google.com, ai
@@ -133,6 +133,7 @@ host, production-openaicom-storage.azureedge.net, ai
 host, production.museai.com, ai
 host, robinfrontend-pa.googleapis.com, ai
 host, servd-anthropic-website.b-cdn.net, ai
+host, stitch.googleapis.com, ai
 host, sydney.bing.com, ai
 host, webchannel-alkalimakersuite-pa.clients.google.com, ai
 host, webchannel-alkalimakersuite-pa.clients6.google.com, ai
@@ -329,6 +330,7 @@ host-suffix, searchgpt.com, ai
 host-suffix, sider.ai, ai
 host-suffix, sora.com, ai
 host-suffix, spicywriter.com, ai
+host-suffix, stitch.google.com, ai
 host-suffix, stitch.withgoogle.com, ai
 host-suffix, suno.ai, ai
 host-suffix, suno.com, ai
@@ -366,17 +368,18 @@ ip6-cidr, 2607:6bc0::/32, ai
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: YouTube 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8a/4f/e2/8a4fe2b3-3b8d-ff90-7a34-fadbf2f39c3d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-15
-# UPSTREAM: 2026-12-15
-# HOST: 1
-# HOST-SUFFIX: 180
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
+# HOST: 2
+# HOST-SUFFIX: 194
 # HOST-WILDCARD: 3
 # IP-CIDR: 2
 # IP6-CIDR: 1
 # USER-AGENT: 7
-# TOTAL: 194
+# TOTAL: 209
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
+host, jnn-pa.googleapis.com, youtube
 host, yt3.googleusercontent.com, youtube
 host-suffix, ggpht.cn, youtube
 host-suffix, ggpht.com, youtube
@@ -414,11 +417,16 @@ host-suffix, youtube.co.hu, youtube
 host-suffix, youtube.co.id, youtube
 host-suffix, youtube.co.il, youtube
 host-suffix, youtube.co.in, youtube
+host-suffix, youtube.co.it, youtube
 host-suffix, youtube.co.jp, youtube
 host-suffix, youtube.co.ke, youtube
 host-suffix, youtube.co.kr, youtube
 host-suffix, youtube.co.ma, youtube
+host-suffix, youtube.co.me, youtube
+host-suffix, youtube.co.ni, youtube
+host-suffix, youtube.co.nl, youtube
 host-suffix, youtube.co.nz, youtube
+host-suffix, youtube.co.rs, youtube
 host-suffix, youtube.co.th, youtube
 host-suffix, youtube.co.tz, youtube
 host-suffix, youtube.co.ug, youtube
@@ -436,6 +444,7 @@ host-suffix, youtube.com.bo, youtube
 host-suffix, youtube.com.br, youtube
 host-suffix, youtube.com.by, youtube
 host-suffix, youtube.com.co, youtube
+host-suffix, youtube.com.cy, youtube
 host-suffix, youtube.com.do, youtube
 host-suffix, youtube.com.ec, youtube
 host-suffix, youtube.com.ee, youtube
@@ -449,6 +458,7 @@ host-suffix, youtube.com.hn, youtube
 host-suffix, youtube.com.hr, youtube
 host-suffix, youtube.com.jm, youtube
 host-suffix, youtube.com.jo, youtube
+host-suffix, youtube.com.kh, youtube
 host-suffix, youtube.com.kw, youtube
 host-suffix, youtube.com.lb, youtube
 host-suffix, youtube.com.lv, youtube
@@ -481,6 +491,7 @@ host-suffix, youtube.cr, youtube
 host-suffix, youtube.cz, youtube
 host-suffix, youtube.de, youtube
 host-suffix, youtube.dk, youtube
+host-suffix, youtube.ec, youtube
 host-suffix, youtube.ee, youtube
 host-suffix, youtube.es, youtube
 host-suffix, youtube.fi, youtube
@@ -490,8 +501,10 @@ host-suffix, youtube.googleapis.com, youtube
 host-suffix, youtube.gr, youtube
 host-suffix, youtube.gt, youtube
 host-suffix, youtube.hk, youtube
+host-suffix, youtube.hn, youtube
 host-suffix, youtube.hr, youtube
 host-suffix, youtube.hu, youtube
+host-suffix, youtube.id, youtube
 host-suffix, youtube.ie, youtube
 host-suffix, youtube.in, youtube
 host-suffix, youtube.iq, youtube
@@ -502,6 +515,7 @@ host-suffix, youtube.jp, youtube
 host-suffix, youtube.kr, youtube
 host-suffix, youtube.kz, youtube
 host-suffix, youtube.la, youtube
+host-suffix, youtube.li, youtube
 host-suffix, youtube.lk, youtube
 host-suffix, youtube.lt, youtube
 host-suffix, youtube.lu, youtube
@@ -543,6 +557,7 @@ host-suffix, youtube.ua, youtube
 host-suffix, youtube.ug, youtube
 host-suffix, youtube.uy, youtube
 host-suffix, youtube.vn, youtube
+host-suffix, youtubebrandcast.com, youtube
 host-suffix, youtubeeducation.com, youtube
 host-suffix, youtubeembeddedplayer.googleapis.com, youtube
 host-suffix, youtubefanfest.com, youtube
@@ -556,6 +571,8 @@ host-suffix, youtubego.in, youtube
 host-suffix, youtubei.googleapis.com, youtube
 host-suffix, youtubekids.com, youtube
 host-suffix, youtubemobilesupport.com, youtube
+host-suffix, youtubemusic.com, youtube
+host-suffix, youtubetv.com, youtube
 host-suffix, yt.be, youtube
 host-suffix, ytimg.com, youtube
 host-wildcard, youtube.*, youtube
@@ -2492,14 +2509,16 @@ user-agent, PayPal*, paypal
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Twitter 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/f3/63/6ef36335-2b31-75ae-bc96-e4b7d193ffc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-01
-# UPSTREAM: 2026-10-27
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
+# HOST: 1
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 30
 # IP-CIDR: 6
-# TOTAL: 37
+# TOTAL: 38
 # SOURCES: acl4ssr, dlc, fork
 
+host, o30969.ingest.us.sentry.io, twitter
 host-suffix, ads-twitter.com, twitter
 host-suffix, cms-twdigitalassets.com, twitter
 host-suffix, grok.com, twitter
@@ -3861,12 +3880,12 @@ ip-cidr, 208.78.164.0/22, 游戏平台
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryGames（内容相同，仅保留 Game）
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/bb/56/84bb560c-395e-de01-128e-8bd5c1e6806b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-21
-# UPSTREAM: 2026-12-21
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
 # HOST: 97
-# HOST-SUFFIX: 1113
+# HOST-SUFFIX: 1114
 # URL-REGEX: 4
-# TOTAL: 1214
+# TOTAL: 1215
 # SOURCES: dlc
 
 host, a.ppy.sh, 游戏平台
@@ -4680,6 +4699,7 @@ host-suffix, star-conflict.com, 游戏平台
 host-suffix, starcraft.com, 游戏平台
 host-suffix, starcraft2.com, 游戏平台
 host-suffix, stargazer-games.com, 游戏平台
+host-suffix, starrails.com, 游戏平台
 host-suffix, starwarsbattlefront.com, 游戏平台
 host-suffix, starwarsbattlefront2.com, 游戏平台
 host-suffix, starwarsfallenorder.com, 游戏平台
@@ -4897,12 +4917,13 @@ host-suffix, zyngapoker.com, 游戏平台
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: GitHub 相关域名规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/24/6e/e5246ef1-4139-5811-732c-96b935c52715/AppIcon-0-0-1x_U007emarketing-0-9-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-01
-# UPSTREAM: 2026-10-27
-# HOST: 28
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
+# HOST: 8
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 36
-# TOTAL: 65
+# URL-REGEX: 1
+# TOTAL: 46
 # SOURCES: acl4ssr, dlc, fork
 
 host, copilotprodattachments.blob.core.windows.net, proxy
@@ -4913,26 +4934,6 @@ host, github-production-repository-image-32fea6.s3.amazonaws.com, proxy
 host, github-production-upload-manifest-file-7fdce7.s3.amazonaws.com, proxy
 host, github-production-user-asset-6210df.s3.amazonaws.com, proxy
 host, production-copilot-host-westus.webpubsub.azure.com, proxy
-host, productionresultssa0.blob.core.windows.net, proxy
-host, productionresultssa1.blob.core.windows.net, proxy
-host, productionresultssa10.blob.core.windows.net, proxy
-host, productionresultssa11.blob.core.windows.net, proxy
-host, productionresultssa12.blob.core.windows.net, proxy
-host, productionresultssa13.blob.core.windows.net, proxy
-host, productionresultssa14.blob.core.windows.net, proxy
-host, productionresultssa15.blob.core.windows.net, proxy
-host, productionresultssa16.blob.core.windows.net, proxy
-host, productionresultssa17.blob.core.windows.net, proxy
-host, productionresultssa18.blob.core.windows.net, proxy
-host, productionresultssa19.blob.core.windows.net, proxy
-host, productionresultssa2.blob.core.windows.net, proxy
-host, productionresultssa3.blob.core.windows.net, proxy
-host, productionresultssa4.blob.core.windows.net, proxy
-host, productionresultssa5.blob.core.windows.net, proxy
-host, productionresultssa6.blob.core.windows.net, proxy
-host, productionresultssa7.blob.core.windows.net, proxy
-host, productionresultssa8.blob.core.windows.net, proxy
-host, productionresultssa9.blob.core.windows.net, proxy
 host-suffix, atom.io, proxy
 host-suffix, dependabot.com, proxy
 host-suffix, gh.io, proxy
@@ -4970,20 +4971,22 @@ host-suffix, rawgithub.com, proxy
 host-suffix, repo.new, proxy
 host-suffix, thegithubshop.com, proxy
 host-keyword, github, proxy
+# [skipped, QX unsupported] URL-REGEX,^https?://productionresultssa\d+\.blob\.core\.windows\.net(?::\d+)?(?:/|$),GitHub
 # RULE-SET expanded from https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/QuantumultX/Microsoft/Microsoft.list (policy 微软服务)
 # NAME: Microsoft
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Microsoft 相关域名规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/c6/8c/5bc68c14-5fdf-93b2-9467-764d5ecb5c27/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-11-27
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
 # HOST: 9
 # HOST-KEYWORD: 3
 # HOST-SUFFIX: 753
 # HOST-WILDCARD: 1
+# URL-REGEX: 1
 # USER-AGENT: 3
-# TOTAL: 769
+# TOTAL: 770
 # SOURCES: acl4ssr, dlc, fork, quixoticheart
 
 host, aurora-customization-usw2.lithium.com, 微软服务
@@ -5751,6 +5754,7 @@ host-suffix, yammerusercontent.com, 微软服务
 host-keyword, 1drv, 微软服务
 host-keyword, onedrive, 微软服务
 host-keyword, skydrive, 微软服务
+# [skipped, QX unsupported] URL-REGEX,^https?://productionresultssa\d+\.blob\.core\.windows\.net(?::\d+)?(?:/|$),Microsoft
 host-wildcard, onedrive.*, 微软服务
 user-agent, Microsoft*, 微软服务
 user-agent, OneDrive*, 微软服务
@@ -5761,16 +5765,16 @@ user-agent, OneDriveiOSApp*, 微软服务
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Google 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/80/2c/58802c5d-b492-89d5-62f9-1cd04ea84077/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-25
-# UPSTREAM: 2026-12-25
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
 # HOST: 1
 # HOST-KEYWORD: 3
-# HOST-SUFFIX: 883
+# HOST-SUFFIX: 897
 # IP-CIDR: 4
 # IP6-CIDR: 1
 # URL-REGEX: 2
 # USER-AGENT: 3
-# TOTAL: 897
+# TOTAL: 911
 # SOURCES: acl4ssr, dlc, fork
 
 host, google-ohttp-relay-safebrowsing.fastly-edge.com, 谷歌服务
@@ -6514,11 +6518,16 @@ host-suffix, youtube.co.hu, 谷歌服务
 host-suffix, youtube.co.id, 谷歌服务
 host-suffix, youtube.co.il, 谷歌服务
 host-suffix, youtube.co.in, 谷歌服务
+host-suffix, youtube.co.it, 谷歌服务
 host-suffix, youtube.co.jp, 谷歌服务
 host-suffix, youtube.co.ke, 谷歌服务
 host-suffix, youtube.co.kr, 谷歌服务
 host-suffix, youtube.co.ma, 谷歌服务
+host-suffix, youtube.co.me, 谷歌服务
+host-suffix, youtube.co.ni, 谷歌服务
+host-suffix, youtube.co.nl, 谷歌服务
 host-suffix, youtube.co.nz, 谷歌服务
+host-suffix, youtube.co.rs, 谷歌服务
 host-suffix, youtube.co.th, 谷歌服务
 host-suffix, youtube.co.tz, 谷歌服务
 host-suffix, youtube.co.ug, 谷歌服务
@@ -6536,6 +6545,7 @@ host-suffix, youtube.com.bo, 谷歌服务
 host-suffix, youtube.com.br, 谷歌服务
 host-suffix, youtube.com.by, 谷歌服务
 host-suffix, youtube.com.co, 谷歌服务
+host-suffix, youtube.com.cy, 谷歌服务
 host-suffix, youtube.com.do, 谷歌服务
 host-suffix, youtube.com.ec, 谷歌服务
 host-suffix, youtube.com.ee, 谷歌服务
@@ -6549,6 +6559,7 @@ host-suffix, youtube.com.hn, 谷歌服务
 host-suffix, youtube.com.hr, 谷歌服务
 host-suffix, youtube.com.jm, 谷歌服务
 host-suffix, youtube.com.jo, 谷歌服务
+host-suffix, youtube.com.kh, 谷歌服务
 host-suffix, youtube.com.kw, 谷歌服务
 host-suffix, youtube.com.lb, 谷歌服务
 host-suffix, youtube.com.lv, 谷歌服务
@@ -6581,6 +6592,7 @@ host-suffix, youtube.cr, 谷歌服务
 host-suffix, youtube.cz, 谷歌服务
 host-suffix, youtube.de, 谷歌服务
 host-suffix, youtube.dk, 谷歌服务
+host-suffix, youtube.ec, 谷歌服务
 host-suffix, youtube.ee, 谷歌服务
 host-suffix, youtube.es, 谷歌服务
 host-suffix, youtube.fi, 谷歌服务
@@ -6589,8 +6601,10 @@ host-suffix, youtube.ge, 谷歌服务
 host-suffix, youtube.gr, 谷歌服务
 host-suffix, youtube.gt, 谷歌服务
 host-suffix, youtube.hk, 谷歌服务
+host-suffix, youtube.hn, 谷歌服务
 host-suffix, youtube.hr, 谷歌服务
 host-suffix, youtube.hu, 谷歌服务
+host-suffix, youtube.id, 谷歌服务
 host-suffix, youtube.ie, 谷歌服务
 host-suffix, youtube.in, 谷歌服务
 host-suffix, youtube.iq, 谷歌服务
@@ -6601,6 +6615,7 @@ host-suffix, youtube.jp, 谷歌服务
 host-suffix, youtube.kr, 谷歌服务
 host-suffix, youtube.kz, 谷歌服务
 host-suffix, youtube.la, 谷歌服务
+host-suffix, youtube.li, 谷歌服务
 host-suffix, youtube.lk, 谷歌服务
 host-suffix, youtube.lt, 谷歌服务
 host-suffix, youtube.lu, 谷歌服务
@@ -6642,6 +6657,7 @@ host-suffix, youtube.ua, 谷歌服务
 host-suffix, youtube.ug, 谷歌服务
 host-suffix, youtube.uy, 谷歌服务
 host-suffix, youtube.vn, 谷歌服务
+host-suffix, youtubebrandcast.com, 谷歌服务
 host-suffix, youtubeeducation.com, 谷歌服务
 host-suffix, youtubefanfest.com, 谷歌服务
 host-suffix, youtubegaming.com, 谷歌服务
@@ -6653,6 +6669,8 @@ host-suffix, youtubego.id, 谷歌服务
 host-suffix, youtubego.in, 谷歌服务
 host-suffix, youtubekids.com, 谷歌服务
 host-suffix, youtubemobilesupport.com, 谷歌服务
+host-suffix, youtubemusic.com, 谷歌服务
+host-suffix, youtubetv.com, 谷歌服务
 host-suffix, yt.be, 谷歌服务
 host-suffix, ytimg.com, 谷歌服务
 host-suffix, zukunftswerkstatt.de, 谷歌服务
@@ -39257,17 +39275,17 @@ user-agent, mytv*, proxy
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 中国
-# UPDATED: 2026-12-25
-# UPSTREAM: 2026-12-25
+# UPDATED: 2026-12-29
+# UPSTREAM: 2026-12-29
 # HOST: 6
 # HOST-KEYWORD: 5
-# HOST-SUFFIX: 108407
+# HOST-SUFFIX: 108418
 # HOST-WILDCARD: 1
 # IP-CIDR: 11
 # IP6-CIDR: 4
 # URL-REGEX: 3
 # USER-AGENT: 31
-# TOTAL: 108468
+# TOTAL: 108479
 # SOURCES: acl4ssr, dlc, fork, handmade, loyalsoldier, quixoticheart
 
 host, api.blipsandchitz.me, direct
@@ -49788,6 +49806,10 @@ host-suffix, allptt.com, direct
 host-suffix, allrace.com, direct
 host-suffix, allred.vip, direct
 host-suffix, allsafeip.com, direct
+host-suffix, allsaints.group, direct
+host-suffix, allsaints.site, direct
+host-suffix, allsaints.tv, direct
+host-suffix, allsaintsm.com, direct
 host-suffix, allsaintsmusic.com, direct
 host-suffix, allschool.com, direct
 host-suffix, allschoolcdn.com, direct
@@ -51026,6 +51048,9 @@ host-suffix, aso100.com, direct
 host-suffix, aso114.com, direct
 host-suffix, aso120.com, direct
 host-suffix, asoasm.com, direct
+host-suffix, asofme.com, direct
+host-suffix, asofone.com, direct
+host-suffix, asofone.xyz, direct
 host-suffix, asosde.com, direct
 host-suffix, asosoaiid.com, direct
 host-suffix, asp168.com, direct
@@ -67518,6 +67543,7 @@ host-suffix, doubaijiu.com, direct
 host-suffix, doubaninfo.com, direct
 host-suffix, doubao-dev.com, direct
 host-suffix, doubao.com, direct
+host-suffix, doubao.link, direct
 host-suffix, doubaoapps.com, direct
 host-suffix, doubaocdn.com, direct
 host-suffix, doubaozhidao.com, direct
@@ -94221,6 +94247,7 @@ host-suffix, kdcloud.com, direct
 host-suffix, kdclub.net, direct
 host-suffix, kdcnu.com, direct
 host-suffix, kdf.ink, direct
+host-suffix, kdgalaxy.com, direct
 host-suffix, kdgcsoft.com, direct
 host-suffix, kdhaf.com, direct
 host-suffix, kdhj-edu.net, direct
@@ -110740,6 +110767,7 @@ host-suffix, qianwa.com, direct
 host-suffix, qianwanku.com, direct
 host-suffix, qianwen.com, direct
 host-suffix, qianwenai.com, direct
+host-suffix, qianwenaiapi.com, direct
 host-suffix, qianxiangbank.com, direct
 host-suffix, qianxibj.net, direct
 host-suffix, qianximiye.com, direct
@@ -124106,6 +124134,7 @@ host-suffix, tencentcloudga030.net, direct
 host-suffix, tencentcloudipv6.com, direct
 host-suffix, tencentcloudlab.com, direct
 host-suffix, tencentcloudlive.com, direct
+host-suffix, tencentcloudmaas.com, direct
 host-suffix, tencentcloudmarket.com, direct
 host-suffix, tencentcloudmq.com, direct
 host-suffix, tencentcloudns.com, direct
