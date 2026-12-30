@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy_group.conf
 # Upstream build: 
 # Converted: lazy_group.conf -> qx_lazy_group.list
-# Rules: 146978 (skipped unsupported: 30, duplicates removed: 578)
+# Rules: 146991 (skipped unsupported: 30, duplicates removed: 580)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -57,16 +57,16 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-29
-# UPSTREAM: 2026-12-29
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
 # HOST: 68
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 217
+# HOST-SUFFIX: 218
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP6-CIDR: 1
 # URL-REGEX: 1
-# TOTAL: 293
+# TOTAL: 294
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 host, aicode.clients.google.com, ai
@@ -242,6 +242,7 @@ host-suffix, gemini.gstatic.com, ai
 host-suffix, gemma.ai, ai
 host-suffix, generativeai.google, ai
 host-suffix, githubcopilot.com, ai
+host-suffix, google.ai, ai
 host-suffix, grazie.ai, ai
 host-suffix, grazie.aws.intellij.net, ai
 host-suffix, grok.com, ai
@@ -2025,13 +2026,15 @@ user-agent, Disney+*, disney+
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 HBOUSA（内容相同，仅保留 HBO）
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/67/44/78/67447892-45b1-31de-2b6d-5b578caf1f32/AppIcon-1x_U007epad-0-9-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-11-21
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
+# HOST: 1
 # HOST-SUFFIX: 90
 # USER-AGENT: 2
-# TOTAL: 92
+# TOTAL: 93
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
+host, d1mgq2hv32qvw2.cloudfront.net, max
 host-suffix, bcbolthboa-a.akamaihd.net, max
 host-suffix, beforeigners.com, max
 host-suffix, brightline.tv, max
@@ -4978,15 +4981,15 @@ host-keyword, github, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Microsoft 相关域名规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/c6/8c/5bc68c14-5fdf-93b2-9467-764d5ecb5c27/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-29
-# UPSTREAM: 2026-12-29
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
 # HOST: 9
 # HOST-KEYWORD: 3
-# HOST-SUFFIX: 753
+# HOST-SUFFIX: 755
 # HOST-WILDCARD: 1
 # URL-REGEX: 1
 # USER-AGENT: 3
-# TOTAL: 770
+# TOTAL: 772
 # SOURCES: acl4ssr, dlc, fork, quixoticheart
 
 host, aurora-customization-usw2.lithium.com, 微软服务
@@ -5096,6 +5099,7 @@ host-suffix, azurecosmosdb.info, 微软服务
 host-suffix, azurecosmosdb.net, 微软服务
 host-suffix, azurecr-test.cn, 微软服务
 host-suffix, azurecr.cn, 微软服务
+host-suffix, azurecr.io, 微软服务
 host-suffix, azuredatabricks.net, 微软服务
 host-suffix, azuredevopslaunch.com, 微软服务
 host-suffix, azuredigitaltwin.com, 微软服务
@@ -5287,6 +5291,7 @@ host-suffix, img-prod-cms-rt-microsoft-com.akamaized.net, 微软服务
 host-suffix, img-s-msn-com.akamaized.net, 微软服务
 host-suffix, ingads.com, 微软服务
 host-suffix, insiderdevtour.com, 微软服务
+host-suffix, int-azure-api.net, 微软服务
 host-suffix, internetexplorer.co, 微软服务
 host-suffix, internetexplorer.com, 微软服务
 host-suffix, intunewiki.com, 微软服务
@@ -5765,16 +5770,16 @@ user-agent, OneDriveiOSApp*, 微软服务
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Google 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/80/2c/58802c5d-b492-89d5-62f9-1cd04ea84077/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-29
-# UPSTREAM: 2026-12-29
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
 # HOST: 1
 # HOST-KEYWORD: 3
-# HOST-SUFFIX: 897
+# HOST-SUFFIX: 898
 # IP-CIDR: 4
 # IP6-CIDR: 1
 # URL-REGEX: 2
 # USER-AGENT: 3
-# TOTAL: 911
+# TOTAL: 912
 # SOURCES: acl4ssr, dlc, fork
 
 host, google-ohttp-relay-safebrowsing.fastly-edge.com, 谷歌服务
@@ -6050,6 +6055,7 @@ host-suffix, google-analytics.com, 谷歌服务
 host-suffix, google-syndication.com, 谷歌服务
 host-suffix, google.ad, 谷歌服务
 host-suffix, google.ae, 谷歌服务
+host-suffix, google.ai, 谷歌服务
 host-suffix, google.al, 谷歌服务
 host-suffix, google.am, 谷歌服务
 host-suffix, google.as, 谷歌服务
@@ -8522,10 +8528,10 @@ user-agent, NeteaseMusic*, direct
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 百度
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/75/e7/ad/75e7ad09-3335-11a5-3587-56bca5792d64/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-24
-# UPSTREAM: 2026-12-24
-# HOST-SUFFIX: 291
-# TOTAL: 291
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
+# HOST-SUFFIX: 294
+# TOTAL: 294
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
 host-suffix, 17swan.com, direct
@@ -8535,6 +8541,7 @@ host-suffix, 911dns.cn, direct
 host-suffix, 911dns.com.cn, direct
 host-suffix, 91q.com, direct
 host-suffix, aicdn.work, direct
+host-suffix, aipage.cn, direct
 host-suffix, aipage.com, direct
 host-suffix, aiqicha.cn, direct
 host-suffix, aiqicha.com, direct
@@ -8585,6 +8592,7 @@ host-suffix, baiduwebgame.com, direct
 host-suffix, baiduxiaodai.cn, direct
 host-suffix, baiduxiaodai.com, direct
 host-suffix, baiduyangguang.org, direct
+host-suffix, baiduyijian.com, direct
 host-suffix, baiduyuncdn.cn, direct
 host-suffix, baiduyuncdn.com, direct
 host-suffix, baiduyuncdn.net, direct
@@ -8646,6 +8654,7 @@ host-suffix, clouda.com, direct
 host-suffix, cloudajs.org, direct
 host-suffix, combofin.com, direct
 host-suffix, content4ads.com, direct
+host-suffix, cysuo.com, direct
 host-suffix, daoru.in, direct
 host-suffix, data-schema.org.cn, direct
 host-suffix, dlnel.com, direct
@@ -39275,17 +39284,17 @@ user-agent, mytv*, proxy
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 中国
-# UPDATED: 2026-12-29
-# UPSTREAM: 2026-12-29
+# UPDATED: 2026-12-30
+# UPSTREAM: 2026-12-30
 # HOST: 6
 # HOST-KEYWORD: 5
-# HOST-SUFFIX: 108418
+# HOST-SUFFIX: 108425
 # HOST-WILDCARD: 1
 # IP-CIDR: 11
 # IP6-CIDR: 4
 # URL-REGEX: 3
 # USER-AGENT: 31
-# TOTAL: 108479
+# TOTAL: 108486
 # SOURCES: acl4ssr, dlc, fork, handmade, loyalsoldier, quixoticheart
 
 host, api.blipsandchitz.me, direct
@@ -57221,6 +57230,7 @@ host-suffix, cddq120.com, direct
 host-suffix, cddscj.com, direct
 host-suffix, cddsgk.com, direct
 host-suffix, cddwlkj.com, direct
+host-suffix, cddyjy.com, direct
 host-suffix, cdeaa.com, direct
 host-suffix, cdedu.com, direct
 host-suffix, cdeledu.com, direct
@@ -57955,6 +57965,7 @@ host-suffix, cgreentown.com, direct
 host-suffix, cgris.net, direct
 host-suffix, cgrpark.com, direct
 host-suffix, cgrzzl.com, direct
+host-suffix, cgsan.com, direct
 host-suffix, cgsec.com, direct
 host-suffix, cgsfusion.com, direct
 host-suffix, cgsoft.net, direct
@@ -99001,6 +99012,7 @@ host-suffix, loushi.com, direct
 host-suffix, lousj.com, direct
 host-suffix, lousw.com, direct
 host-suffix, louyue.com, direct
+host-suffix, lovart.ai, direct
 host-suffix, lovcuty.com, direct
 host-suffix, love-freedom.com, direct
 host-suffix, love-math-edu.com, direct
@@ -101627,6 +101639,7 @@ host-suffix, mengsang.com, direct
 host-suffix, mengso.com, direct
 host-suffix, mengte.online, direct
 host-suffix, mengtian.com, direct
+host-suffix, mengtuoshi.wang, direct
 host-suffix, mengxiang.com, direct
 host-suffix, mengxiangeka.com, direct
 host-suffix, mengxintianxia.com, direct
@@ -111685,6 +111698,7 @@ host-suffix, qq.do, direct
 host-suffix, qq.md, direct
 host-suffix, qq.net, direct
 host-suffix, qq.travel, direct
+host-suffix, qq.wang, direct
 host-suffix, qq.zone, direct
 host-suffix, qq11999.com, direct
 host-suffix, qq123.xin, direct
@@ -127108,6 +127122,7 @@ host-suffix, txgirl1.com, direct
 host-suffix, txgirl2.com, direct
 host-suffix, txhttpdns.net, direct
 host-suffix, txhy1699.com, direct
+host-suffix, txidc.wang, direct
 host-suffix, txie.club, direct
 host-suffix, txitech.com, direct
 host-suffix, txjhqh.com, direct
@@ -129786,7 +129801,6 @@ host-suffix, wanfucc.com, direct
 host-suffix, wanfudaluye.com, direct
 host-suffix, wanfukang.cc, direct
 host-suffix, wanfuqianqiu.com, direct
-host-suffix, wang, direct
 host-suffix, wang-li.com, direct
 host-suffix, wang-nan.com, direct
 host-suffix, wang-russell.cc, direct
