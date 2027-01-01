@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy.conf
 # Upstream build: 
 # Converted: lazy.conf -> qx_lazy.list
-# Rules: 143034 (skipped unsupported: 30, duplicates removed: 4537)
+# Rules: 143052 (skipped unsupported: 30, duplicates removed: 4539)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -57,16 +57,16 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-30
-# UPSTREAM: 2026-12-30
+# UPDATED: 2026-12-31
+# UPSTREAM: 2026-12-31
 # HOST: 68
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 218
+# HOST-SUFFIX: 219
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP6-CIDR: 1
 # URL-REGEX: 1
-# TOTAL: 294
+# TOTAL: 295
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 host, aicode.clients.google.com, proxy
@@ -350,6 +350,7 @@ host-suffix, v0.dev, proxy
 host-suffix, vibes.ai, proxy
 host-suffix, windsurf.build, proxy
 host-suffix, windsurf.com, proxy
+host-suffix, workbuddy.ai, proxy
 host-suffix, x.ai, proxy
 host-suffix, youmind.ai, proxy
 host-suffix, youmind.com, proxy
@@ -3878,12 +3879,12 @@ ip-cidr, 208.78.164.0/22, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryGames（内容相同，仅保留 Game）
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/bb/56/84bb560c-395e-de01-128e-8bd5c1e6806b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-29
-# UPSTREAM: 2026-12-29
+# UPDATED: 2026-12-31
+# UPSTREAM: 2026-12-31
 # HOST: 97
-# HOST-SUFFIX: 1114
+# HOST-SUFFIX: 1117
 # URL-REGEX: 4
-# TOTAL: 1215
+# TOTAL: 1218
 # SOURCES: dlc
 
 host, a.ppy.sh, proxy
@@ -4104,6 +4105,7 @@ host-suffix, blox.com, proxy
 host-suffix, bluearchive-cn.com, proxy
 host-suffix, bluearchive.jp, proxy
 host-suffix, blz-contentstack.com, proxy
+host-suffix, blzstatic.com, proxy
 host-suffix, bohemia.net, proxy
 host-suffix, boombeach.com, proxy
 host-suffix, brawlstars.cn, proxy
@@ -4326,6 +4328,7 @@ host-suffix, humancoexperience.com, proxy
 host-suffix, hutpromos.com, proxy
 host-suffix, hycdn.cn, proxy
 host-suffix, hycdn.com, proxy
+host-suffix, hyhudong.com, proxy
 host-suffix, hypergryph.cn, proxy
 host-suffix, hypergryph.com, proxy
 host-suffix, hypergryph.com.cn, proxy
@@ -4424,6 +4427,7 @@ host-suffix, mail4399.com, proxy
 host-suffix, maimai.wahlap.com, proxy
 host-suffix, maindown4399.com, proxy
 host-suffix, makearmanotwar.com, proxy
+host-suffix, manjuu.com, proxy
 host-suffix, masseffect.com, proxy
 host-suffix, masseffectarchives.com, proxy
 host-suffix, masteroforion.com, proxy
@@ -5681,16 +5685,16 @@ user-agent, OneDriveiOSApp*, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Google 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/80/2c/58802c5d-b492-89d5-62f9-1cd04ea84077/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-30
-# UPSTREAM: 2026-12-30
+# UPDATED: 2026-12-31
+# UPSTREAM: 2026-12-31
 # HOST: 1
 # HOST-KEYWORD: 3
-# HOST-SUFFIX: 898
+# HOST-SUFFIX: 900
 # IP-CIDR: 4
 # IP6-CIDR: 1
 # URL-REGEX: 2
 # USER-AGENT: 3
-# TOTAL: 912
+# TOTAL: 914
 # SOURCES: acl4ssr, dlc, fork
 
 host, google-ohttp-relay-safebrowsing.fastly-edge.com, proxy
@@ -5707,6 +5711,7 @@ host-suffix, adgoogle.net, proxy
 host-suffix, admeld.com, proxy
 host-suffix, admob-cn.com, proxy
 host-suffix, admob.com, proxy
+host-suffix, adsbygoogle.com, proxy
 host-suffix, adsense.com, proxy
 host-suffix, adsensecustomsearchads.com, proxy
 host-suffix, adsenseformobileapps.com, proxy
@@ -6184,6 +6189,7 @@ host-suffix, googlefiber.com, proxy
 host-suffix, googlefiber.net, proxy
 host-suffix, googlefinland.com, proxy
 host-suffix, googleflights-cn.net, proxy
+host-suffix, googlegroups.com, proxy
 host-suffix, googlemail.com, proxy
 host-suffix, googlemaps.com, proxy
 host-suffix, googlemashups.com, proxy
@@ -8922,10 +8928,10 @@ user-agent, WeChat*, direct
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 新浪
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/42/e5/8542e52a-823d-dcd4-8ed0-683a8f37ce94/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-01
-# UPSTREAM: 2026-10-27
-# HOST-SUFFIX: 112
-# TOTAL: 112
+# UPDATED: 2026-12-31
+# UPSTREAM: 2026-12-31
+# HOST-SUFFIX: 113
+# TOTAL: 113
 # SOURCES: acl4ssr, dlc, fork, lmfirefly
 
 host-suffix, 001wifi.com, direct
@@ -8943,6 +8949,7 @@ host-suffix, appsina.com, direct
 host-suffix, ctws.com.cn, direct
 host-suffix, cva.com.cn, direct
 host-suffix, dnssina.com, direct
+host-suffix, hstong.com, direct
 host-suffix, huoxing.com, direct
 host-suffix, ikaola.cn, direct
 host-suffix, ilangqu.cn, direct
@@ -19236,7 +19243,6 @@ host-suffix, google.vn, proxy
 host-suffix, googleartproject.com, proxy
 host-suffix, googlecensorship.org, proxy
 host-suffix, googlechinawebmaster.com, proxy
-host-suffix, googlegroups.com, proxy
 host-suffix, googlehosted.com, proxy
 host-suffix, googleideas.com, proxy
 host-suffix, googleinsidesearch.com, proxy
@@ -35377,17 +35383,17 @@ user-agent, mytv*, proxy
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 中国
-# UPDATED: 2026-12-30
-# UPSTREAM: 2026-12-30
+# UPDATED: 2026-12-31
+# UPSTREAM: 2026-12-31
 # HOST: 6
 # HOST-KEYWORD: 5
-# HOST-SUFFIX: 108425
+# HOST-SUFFIX: 108438
 # HOST-WILDCARD: 1
 # IP-CIDR: 11
 # IP6-CIDR: 4
 # URL-REGEX: 3
 # USER-AGENT: 31
-# TOTAL: 108486
+# TOTAL: 108499
 # SOURCES: acl4ssr, dlc, fork, handmade, loyalsoldier, quixoticheart
 
 host, api.blipsandchitz.me, direct
@@ -49674,6 +49680,7 @@ host-suffix, bigdatacq.com, direct
 host-suffix, bigdatasafe.org, direct
 host-suffix, bigdatastudy.net, direct
 host-suffix, bigdatawuhan.com, direct
+host-suffix, bigdataxy.com, direct
 host-suffix, bigddg.com, direct
 host-suffix, bige0.com, direct
 host-suffix, bigecko.com, direct
@@ -52750,6 +52757,7 @@ host-suffix, cat-cn.com, direct
 host-suffix, cat898.com, direct
 host-suffix, catalike.com, direct
 host-suffix, catalyst-loading.com, direct
+host-suffix, catarc.tech, direct
 host-suffix, catcat321.com, direct
 host-suffix, catchingdoll.com, direct
 host-suffix, catchyrime.com, direct
@@ -66749,6 +66757,7 @@ host-suffix, ezhousetech.com, direct
 host-suffix, ezhu.com, direct
 host-suffix, ezhun.com, direct
 host-suffix, ezhupei.com, direct
+host-suffix, ezijing.com, direct
 host-suffix, eziot.com, direct
 host-suffix, ezjhw.com, direct
 host-suffix, ezlippi.com, direct
@@ -80103,7 +80112,6 @@ host-suffix, hstars.net, direct
 host-suffix, hstbroker.com, direct
 host-suffix, hstczkj.com, direct
 host-suffix, hstd.com, direct
-host-suffix, hstong.com, direct
 host-suffix, hstspace.com, direct
 host-suffix, hstypay.com, direct
 host-suffix, hstyre.com, direct
@@ -83217,6 +83225,7 @@ host-suffix, iflying.com, direct
 host-suffix, iflyink.com, direct
 host-suffix, iflyiot.com, direct
 host-suffix, iflynote.com, direct
+host-suffix, iflypix.com, direct
 host-suffix, iflyread.com, direct
 host-suffix, iflyrec.com, direct
 host-suffix, iflyresearch.com, direct
@@ -90310,6 +90319,7 @@ host-suffix, kdcloud.com, direct
 host-suffix, kdclub.net, direct
 host-suffix, kdcnu.com, direct
 host-suffix, kdf.ink, direct
+host-suffix, kdfpy.com, direct
 host-suffix, kdgalaxy.com, direct
 host-suffix, kdgcsoft.com, direct
 host-suffix, kdhaf.com, direct
@@ -90752,6 +90762,8 @@ host-suffix, kingdee-soft.com, direct
 host-suffix, kingdee.com, direct
 host-suffix, kingdee.com.tw, direct
 host-suffix, kingdee.org, direct
+host-suffix, kingdeect.com, direct
+host-suffix, kingdeepay.com, direct
 host-suffix, kingdeestar.com, direct
 host-suffix, kingdeeyun.com, direct
 host-suffix, kingdelgc.com, direct
@@ -98340,6 +98352,7 @@ host-suffix, mingjinglu.com, direct
 host-suffix, mingjiudu.com, direct
 host-suffix, mingjuyoupin.com, direct
 host-suffix, minglian.com, direct
+host-suffix, mingluji.com, direct
 host-suffix, minglunlaw.com, direct
 host-suffix, minglv.cc, direct
 host-suffix, minglv.com, direct
@@ -116470,6 +116483,7 @@ host-suffix, spsb114.com, direct
 host-suffix, spsicloudport.com, direct
 host-suffix, spsisctgroup.com, direct
 host-suffix, spsisncl.com, direct
+host-suffix, spsspro.com, direct
 host-suffix, spst1.com, direct
 host-suffix, spst2.com, direct
 host-suffix, spsy.org, direct
@@ -130216,6 +130230,7 @@ host-suffix, xfadx.com, direct
 host-suffix, xfannix.com, direct
 host-suffix, xfaqwlw.com, direct
 host-suffix, xfb315.com, direct
+host-suffix, xfb365.com, direct
 host-suffix, xfbst.com, direct
 host-suffix, xfcjn.com, direct
 host-suffix, xfcn.com, direct
@@ -133269,6 +133284,7 @@ host-suffix, xundns.net, direct
 host-suffix, xundupdf.com, direct
 host-suffix, xunfan.net, direct
 host-suffix, xunfang.com, direct
+host-suffix, xunfeihealthcare.com, direct
 host-suffix, xunfeivr.com, direct
 host-suffix, xunfeixxj.com, direct
 host-suffix, xungejiang.com, direct
@@ -136519,6 +136535,7 @@ host-suffix, yonho.com, direct
 host-suffix, yonjan.com, direct
 host-suffix, yonkersz.com, direct
 host-suffix, yonlive.com, direct
+host-suffix, yonsuite.com, direct
 host-suffix, yonthin.com, direct
 host-suffix, yonyou.com, direct
 host-suffix, yonyouaud.com, direct
@@ -137792,6 +137809,7 @@ host-suffix, yundaltl.com, direct
 host-suffix, yundangnet.com, direct
 host-suffix, yundaomen.com, direct
 host-suffix, yundasys.com, direct
+host-suffix, yundeeiot.com, direct
 host-suffix, yundianseo.com, direct
 host-suffix, yundiantech.com, direct
 host-suffix, yundingdun.com, direct
