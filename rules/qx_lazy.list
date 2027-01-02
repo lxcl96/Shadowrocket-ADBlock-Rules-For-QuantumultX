@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/lazy.conf
 # Upstream build: 
 # Converted: lazy.conf -> qx_lazy.list
-# Rules: 143052 (skipped unsupported: 30, duplicates removed: 4539)
+# Rules: 143086 (skipped unsupported: 30, duplicates removed: 4539)
 #
 # Usage in Quantumult X: [filter_remote] add this URL, or paste into [filter_local]
 #
@@ -596,8 +596,8 @@ user-agent, com.google.ios.youtubemusic*, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Netflix 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/88/de/e7/88dee73b-8607-5efc-bc69-4b9a75b47d8f/NetflixAlternate3-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-11-21
+# UPDATED: 2027-01-01
+# UPSTREAM: 2027-01-01
 # HOST: 2
 # HOST-KEYWORD: 4
 # HOST-SUFFIX: 30
@@ -645,10 +645,10 @@ host-keyword, apiproxy-device-prod-nlb-, proxy
 host-keyword, dualstack.apiproxy-, proxy
 host-keyword, dualstack.ichnaea-web-, proxy
 host-keyword, netflixdnstest, proxy
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)apiproxy-device-prod-nlb-.+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)apiproxy-website-nlb-prod-.+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)dualstack\.apiproxy-.+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)dualstack\.ichnaea-web-.+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)apiproxy-device-prod-nlb-[^/:]+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)apiproxy-website-nlb-prod-[^/:]+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)dualstack\.apiproxy-[^/:]+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*(^|\.)dualstack\.ichnaea-web-[^/:]+\.amazonaws\.com(?::\d+)?(?:/|$),Netflix
 host-wildcard, netflixdnstest*.com, proxy
 ip-cidr, 3.0.5.32/29, proxy
 ip-cidr, 3.0.5.224/27, proxy
@@ -2559,7 +2559,7 @@ ip-cidr, 209.237.192.0/19, proxy
 # NAME: Facebook
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
-# DESC: Facebook 相关域名与 IP规则
+# DESC: Facebook/Meta
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/e6/2a/cbe62afe-8cc1-107e-cd5b-d3f77caf6210/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
 # UPDATED: 2026-12-01
 # UPSTREAM: 2026-10-27
@@ -3160,8 +3160,8 @@ ip-cidr, 204.15.20.0/22, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: Amazon 相关域名与 IP规则
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/31/cf/b3/31cfb395-c8c5-c6f2-5a0a-188447f41549/AppIcon-0-0-1x_U007epad-0-1-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-02
-# UPSTREAM: 2026-10-27
+# UPDATED: 2027-01-01
+# UPSTREAM: 2027-01-01
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 242
 # HOST-WILDCARD: 5
@@ -3414,9 +3414,9 @@ host-suffix, yamaxun.com, proxy
 host-suffix, z.cn, proxy
 host-suffix, zappos, proxy
 host-keyword, avoddashs, proxy
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*.+\.awsdns-[0-9][0-9]\.(co\.uk|com|net|org)(?::\d+)?(?:/|$),Amazon
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)(?::\d+)?(?:/|$),Amazon
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*.+\.awsdns-cn-[0-9][a-e0-9]\.cn(?::\d+)?(?:/|$),Amazon
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+\.awsdns-[0-9][0-9]\.(co\.uk|com|net|org)(?::\d+)?(?:/|$),Amazon
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)(?::\d+)?(?:/|$),Amazon
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+\.awsdns-cn-[0-9][a-e0-9]\.cn(?::\d+)?(?:/|$),Amazon
 # [skipped, QX unsupported] URL-REGEX,^https?:\/\/www\.amazon\.com\/(Amazon-Video|gp\/video)\/,Amazon
 host-wildcard, aboutamazon*, proxy
 host-wildcard, amazon.*, proxy
@@ -3879,8 +3879,8 @@ ip-cidr, 208.78.164.0/22, proxy
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryGames（内容相同，仅保留 Game）
 # ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/bb/56/84bb560c-395e-de01-128e-8bd5c1e6806b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg
-# UPDATED: 2026-12-31
-# UPSTREAM: 2026-12-31
+# UPDATED: 2027-01-01
+# UPSTREAM: 2027-01-01
 # HOST: 97
 # HOST-SUFFIX: 1117
 # URL-REGEX: 4
@@ -4909,7 +4909,7 @@ host-suffix, zx.com, proxy
 host-suffix, zynga.com, proxy
 host-suffix, zyngaplayersupport.com, proxy
 host-suffix, zyngapoker.com, proxy
-# [skipped, QX unsupported] URL-REGEX,^https?://.+-mihayo\.akamaized\.net(?::\d+)?(?:/|$),Game
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+-mihayo\.akamaized\.net(?::\d+)?(?:/|$),Game
 # [skipped, QX unsupported] URL-REGEX,^https?://cdn\d-epicgames-\d+\.file\.myqcloud\.com(?::\d+)?(?:/|$),Game
 # [skipped, QX unsupported] URL-REGEX,^https?://epicgames-download\d-\d+\.file\.myqcloud\.com(?::\d+)?(?:/|$),Game
 # [skipped, QX unsupported] URL-REGEX,^https?://epicgames-download\d\.akamaized\.net(?::\d+)?(?:/|$),Game
@@ -35383,17 +35383,17 @@ user-agent, mytv*, proxy
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 中国
-# UPDATED: 2026-12-31
-# UPSTREAM: 2026-12-31
+# UPDATED: 2027-01-01
+# UPSTREAM: 2027-01-01
 # HOST: 6
 # HOST-KEYWORD: 5
-# HOST-SUFFIX: 108438
+# HOST-SUFFIX: 108472
 # HOST-WILDCARD: 1
 # IP-CIDR: 11
 # IP6-CIDR: 4
 # URL-REGEX: 3
 # USER-AGENT: 31
-# TOTAL: 108499
+# TOTAL: 108533
 # SOURCES: acl4ssr, dlc, fork, handmade, loyalsoldier, quixoticheart
 
 host, api.blipsandchitz.me, direct
@@ -41245,6 +41245,7 @@ host-suffix, 5ddd.com, direct
 host-suffix, 5dfp.com, direct
 host-suffix, 5dfsd2.com, direct
 host-suffix, 5dgz.com, direct
+host-suffix, 5dinc.com, direct
 host-suffix, 5ding.com, direct
 host-suffix, 5dmail.net, direct
 host-suffix, 5dplay.net, direct
@@ -44413,6 +44414,7 @@ host-suffix, adutp.com, direct
 host-suffix, advance.ai, direct
 host-suffix, advanced-microsemi.com, direct
 host-suffix, advanced-pneumatics.com, direct
+host-suffix, advantagex.co, direct
 host-suffix, advertcn.com, direct
 host-suffix, adveteran.com, direct
 host-suffix, advich.com, direct
@@ -44557,6 +44559,7 @@ host-suffix, agel-tech.com, direct
 host-suffix, agelocer.com, direct
 host-suffix, agenge.com, direct
 host-suffix, agenow.com, direct
+host-suffix, agentos-worker.net, direct
 host-suffix, agentscope.io, direct
 host-suffix, agentyun.com, direct
 host-suffix, agentzh.org, direct
@@ -47280,6 +47283,7 @@ host-suffix, attomotion.com, direct
 host-suffix, attop.com, direct
 host-suffix, attri.mobi, direct
 host-suffix, attribuly.com, direct
+host-suffix, attrifytech.com, direct
 host-suffix, atuoyi.com, direct
 host-suffix, atwbz.com, direct
 host-suffix, atyomi.com, direct
@@ -49636,6 +49640,7 @@ host-suffix, bidianbao.com, direct
 host-suffix, bidianer.com, direct
 host-suffix, bidingxing.com, direct
 host-suffix, bidizhaobiao.com, direct
+host-suffix, bidmatrixdsp.com, direct
 host-suffix, bidns.net, direct
 host-suffix, bidtoolads.com, direct
 host-suffix, biduo.cc, direct
@@ -54767,6 +54772,7 @@ host-suffix, chiefmore.com, direct
 host-suffix, chiefpharma.com, direct
 host-suffix, chieftin.org, direct
 host-suffix, chietom.com, direct
+host-suffix, chiffonmai.cloud, direct
 host-suffix, chihao.com, direct
 host-suffix, chihealbio.com, direct
 host-suffix, chiheba.com, direct
@@ -58459,6 +58465,7 @@ host-suffix, comnergy.com, direct
 host-suffix, comocloud.net, direct
 host-suffix, compal.com, direct
 host-suffix, companydns.com, direct
+host-suffix, compass-fit.jp, direct
 host-suffix, compassedu.hk, direct
 host-suffix, compevt.com, direct
 host-suffix, compgoo.com, direct
@@ -64391,6 +64398,7 @@ host-suffix, dwyunparking.com, direct
 host-suffix, dwywood.com, direct
 host-suffix, dwywooden.com, direct
 host-suffix, dwz.lc, direct
+host-suffix, dwz0.cc, direct
 host-suffix, dwzhs.com, direct
 host-suffix, dwzjd.com, direct
 host-suffix, dx-job.com, direct
@@ -65984,6 +65992,7 @@ host-suffix, eoacc2.com, direct
 host-suffix, eoacme-dev.com, direct
 host-suffix, eoaluminium.com, direct
 host-suffix, eobuwieplonline.com, direct
+host-suffix, eodeliver.com, direct
 host-suffix, eoeandroid.com, direct
 host-suffix, eoemarket.com, direct
 host-suffix, eoemarket.net, direct
@@ -75926,6 +75935,7 @@ host-suffix, hainanlecheng.com, direct
 host-suffix, hainanruiyuan.com, direct
 host-suffix, hainanwangdai.com, direct
 host-suffix, hainanyouxi.com, direct
+host-suffix, hainanyuanyu.com, direct
 host-suffix, hainanyuyue.com, direct
 host-suffix, hainanzuojia.com, direct
 host-suffix, hainawater.com, direct
@@ -77386,6 +77396,7 @@ host-suffix, healthcareol.net, direct
 host-suffix, healthcareyun.com, direct
 host-suffix, healthcn.com, direct
 host-suffix, healthjd.com, direct
+host-suffix, healthlinkiot.com, direct
 host-suffix, healthr.com, direct
 host-suffix, healthybaike.com, direct
 host-suffix, healthych.com, direct
@@ -77939,6 +77950,7 @@ host-suffix, heytapdownload.com, direct
 host-suffix, heytapimage.com, direct
 host-suffix, heytapmobi.com, direct
 host-suffix, heytapugc.com, direct
+host-suffix, heytapvideomode.com, direct
 host-suffix, heytea-co.com, direct
 host-suffix, heytea.com, direct
 host-suffix, heythings-iot.com, direct
@@ -80813,6 +80825,7 @@ host-suffix, huayulandmarkhotel.com, direct
 host-suffix, huayun.com, direct
 host-suffix, huayunfl.com, direct
 host-suffix, huayuzj.com, direct
+host-suffix, huazan.com, direct
 host-suffix, huazhangautomation.com, direct
 host-suffix, huazhanggroup.com, direct
 host-suffix, huazhen-gs.com, direct
@@ -90142,6 +90155,7 @@ host-suffix, kanshuge.com, direct
 host-suffix, kanshuhai.com, direct
 host-suffix, kanshushi.com, direct
 host-suffix, kansp.com, direct
+host-suffix, kantai8.com, direct
 host-suffix, kantao.net, direct
 host-suffix, kantianqi.net, direct
 host-suffix, kantsuu.com, direct
@@ -93044,6 +93058,7 @@ host-suffix, leisoon.com, direct
 host-suffix, leisu.com, direct
 host-suffix, leisu123.com, direct
 host-suffix, leisuapi.com, direct
+host-suffix, leisudata.com, direct
 host-suffix, leisurelypanda.com, direct
 host-suffix, leitaibio.com, direct
 host-suffix, leiting.com, direct
@@ -98060,6 +98075,8 @@ host-suffix, micro-bee.com, direct
 host-suffix, micro-bridge.com, direct
 host-suffix, micro-x.net, direct
 host-suffix, microad-cn.com, direct
+host-suffix, microad.jp, direct
+host-suffix, microad.net, direct
 host-suffix, microaiav.com, direct
 host-suffix, microbeee.com, direct
 host-suffix, microbell.com, direct
@@ -98435,6 +98452,7 @@ host-suffix, minip-service.com, direct
 host-suffix, minipacs.com, direct
 host-suffix, miniprogramadmin.com, direct
 host-suffix, minirizhi.com, direct
+host-suffix, miniscloud.com, direct
 host-suffix, minisforum.com, direct
 host-suffix, minishops.co, direct
 host-suffix, miniso.com, direct
@@ -99284,6 +99302,7 @@ host-suffix, moxiu.net, direct
 host-suffix, moxuangenet.com, direct
 host-suffix, moyangmoyang.com, direct
 host-suffix, moyann.com, direct
+host-suffix, moyincloud.com, direct
 host-suffix, moyoyo.com, direct
 host-suffix, moypk.com, direct
 host-suffix, moyubuluo.com, direct
@@ -100454,6 +100473,7 @@ host-suffix, nasgetinfo.com, direct
 host-suffix, nasimobi.com, direct
 host-suffix, nasinet.com, direct
 host-suffix, naslab.club, direct
+host-suffix, nassch.com, direct
 host-suffix, nastcorp.com, direct
 host-suffix, nasuiyile.com, direct
 host-suffix, nasyeo.com, direct
@@ -101270,6 +101290,7 @@ host-suffix, nightcity.pub, direct
 host-suffix, nightmare.press, direct
 host-suffix, nihao.net, direct
 host-suffix, nihaoafrica.org, direct
+host-suffix, nihaocdn.com, direct
 host-suffix, nihaodd.com, direct
 host-suffix, nihaotv.net, direct
 host-suffix, nihaotw.com, direct
@@ -104073,6 +104094,7 @@ host-suffix, packetmania.net, direct
 host-suffix, packsky.com, direct
 host-suffix, packtom.com, direct
 host-suffix, packty.com, direct
+host-suffix, packyapi.com, direct
 host-suffix, pacmantwo.com, direct
 host-suffix, pacs-plus.com, direct
 host-suffix, pactera.com, direct
@@ -107284,6 +107306,7 @@ host-suffix, qingyun-it.com, direct
 host-suffix, qingyun.com, direct
 host-suffix, qingyuntrip.com, direct
 host-suffix, qingyunzu.com, direct
+host-suffix, qingyxr.com, direct
 host-suffix, qingzhanshi.com, direct
 host-suffix, qingzhicheng.com, direct
 host-suffix, qingzhiwenku.com, direct
@@ -109801,6 +109824,7 @@ host-suffix, roadqu.com, direct
 host-suffix, roadsignads.com, direct
 host-suffix, roadtoempress.com, direct
 host-suffix, roadwaygroup.com, direct
+host-suffix, roai.cloud, direct
 host-suffix, roai.shop, direct
 host-suffix, roaing.com, direct
 host-suffix, robam.com, direct
@@ -110135,6 +110159,7 @@ host-suffix, rtfzfl.com, direct
 host-suffix, rthpc.com, direct
 host-suffix, rtmap.com, direct
 host-suffix, rtmobi.cc, direct
+host-suffix, rtnsvc.com, direct
 host-suffix, rtprc.org, direct
 host-suffix, rtrrx.com, direct
 host-suffix, rtsaas.com, direct
@@ -112788,6 +112813,7 @@ host-suffix, shangluo.co, direct
 host-suffix, shanglushan.com, direct
 host-suffix, shanglv51.com, direct
 host-suffix, shangnaxue.net, direct
+host-suffix, shangou.com, direct
 host-suffix, shangpin.com, direct
 host-suffix, shangpinshou.com, direct
 host-suffix, shangpo.com, direct
@@ -119961,6 +119987,7 @@ host-suffix, tebie6.com, direct
 host-suffix, tebiefuza.cloud, direct
 host-suffix, tebiezhuan.com, direct
 host-suffix, teboncapital.com, direct
+host-suffix, tec-do.com, direct
 host-suffix, tec73.com, direct
 host-suffix, tecbbs.com, direct
 host-suffix, tecenet.com, direct
@@ -120841,6 +120868,7 @@ host-suffix, tianhejiayi.com, direct
 host-suffix, tianheoil.com, direct
 host-suffix, tianhepiano.com, direct
 host-suffix, tianheplaza.com, direct
+host-suffix, tianheshiye.com, direct
 host-suffix, tianhetech.com, direct
 host-suffix, tianhongchina.com, direct
 host-suffix, tianhonglaser.com, direct
@@ -128166,6 +128194,7 @@ host-suffix, wkddkyy.com, direct
 host-suffix, wkdimg.com, direct
 host-suffix, wkdty.com, direct
 host-suffix, wkepu.com, direct
+host-suffix, wkfm.net, direct
 host-suffix, wkhub.com, direct
 host-suffix, wkimg.com, direct
 host-suffix, wklken.me, direct
@@ -130643,6 +130672,7 @@ host-suffix, xianxwzj.com, direct
 host-suffix, xianyang888.com, direct
 host-suffix, xianyongyong.com, direct
 host-suffix, xianyouhe.com, direct
+host-suffix, xianyu.com, direct
 host-suffix, xianyuange.com, direct
 host-suffix, xianyudanji.net, direct
 host-suffix, xianyugame.com, direct
@@ -130961,6 +130991,7 @@ host-suffix, xiaopaitech.com, direct
 host-suffix, xiaopaotec.com, direct
 host-suffix, xiaopeiqing.com, direct
 host-suffix, xiaopeng.com, direct
+host-suffix, xiaopeng.link, direct
 host-suffix, xiaophy.com, direct
 host-suffix, xiaopi.com, direct
 host-suffix, xiaopinchuxing.com, direct
@@ -137944,6 +137975,7 @@ host-suffix, yunmengdata.com, direct
 host-suffix, yunmianqian.com, direct
 host-suffix, yunmoseo.com, direct
 host-suffix, yunmoxing.com, direct
+host-suffix, yunmu.plus, direct
 host-suffix, yunn-tech.com, direct
 host-suffix, yunna.me, direct
 host-suffix, yunnan.vip, direct
@@ -138417,6 +138449,7 @@ host-suffix, yxt.com, direct
 host-suffix, yxtidc.com, direct
 host-suffix, yxtk.xyz, direct
 host-suffix, yxttzb.com, direct
+host-suffix, yxtv.online, direct
 host-suffix, yxtvg.com, direct
 host-suffix, yxuankeji.com, direct
 host-suffix, yxun.net, direct
@@ -142182,6 +142215,7 @@ host-suffix, zmnedu.com, direct
 host-suffix, zmnh.com, direct
 host-suffix, zmnjtwx.com, direct
 host-suffix, zmnoa.com, direct
+host-suffix, zmoyun.com, direct
 host-suffix, zmpal.com, direct
 host-suffix, zmqdez.ru, direct
 host-suffix, zmqh.com, direct
@@ -143452,9 +143486,9 @@ host-keyword, alicdn, direct
 host-keyword, aliyun, direct
 host-keyword, microsoft, direct
 host-keyword, officecdn, direct
-# [skipped, QX unsupported] URL-REGEX,^https?://.+-mihayo\.akamaized\.net(?::\d+)?(?:/|$),China
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)(?::\d+)?(?:/|$),China
-# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]*.+\.awsdns-cn-[0-9][a-e0-9]\.cn(?::\d+)?(?:/|$),China
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+-mihayo\.akamaized\.net(?::\d+)?(?:/|$),China
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)(?::\d+)?(?:/|$),China
+# [skipped, QX unsupported] URL-REGEX,^https?://[^/:]+\.awsdns-cn-[0-9][a-e0-9]\.cn(?::\d+)?(?:/|$),China
 host-wildcard, windows-*.net, direct
 ip-cidr, 1.255.62.0/24, direct
 ip-cidr, 101.32.96.0/20, direct
